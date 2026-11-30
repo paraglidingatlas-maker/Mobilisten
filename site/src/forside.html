@@ -1,0 +1,178 @@
+<main id="innhold">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 class="display">Mobilen kommer klar til bruk.</h1>
+        <p class="lede">Ladet, oppdatert og med skjermglass montert. Levert samme dag i Oslo, eller hent den i en av våre tre butikker.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="produkt.html">Se mobiler</a>
+          <a class="btn btn-ghost" href="#reparasjon">Bestill reparasjon</a>
+        </div>
+      </div>
+      <aside class="ready on-cobalt" aria-label="Klar til bruk">
+        <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <p class="ready-title">Før mobilen forlater oss</p>
+        <ul class="ready-list">
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5l3 3 6-7"/></svg></span>Ladet</li>
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5l3 3 6-7"/></svg></span>Oppdatert til siste programvare</li>
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5l3 3 6-7"/></svg></span>Skjermglass montert</li>
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5l3 3 6-7"/></svg></span>Levert i dag i Oslo</li>
+        </ul>
+        <p class="ready-foot">Inkludert i prisen på hver mobil.</p>
+      </aside>
+    </div>
+  </section>
+
+  <nav class="doors" aria-label="Hva vil du gjøre?">
+    <div class="wrap">
+      <ul>
+        <li><a href="produkt.html"><span class="h3">Kjøp ny mobil</span><p class="small muted">Apple, Samsung og flere. Uten binding.</p></a></li>
+        <li><a href="produkt.html"><span class="h3">Brukt og som ny</span><p class="small muted">Testet, gradert og med garanti.</p></a></li>
+        <li><a href="#reparasjon"><span class="h3">Reparer mobilen</span><p class="small muted">Fast pris. Bestill time eller stikk innom.</p></a></li>
+        <li><a href="#innbytte"><span class="h3">Bytt inn den gamle</span><p class="small muted">Få en verdi og trekk den fra prisen.</p></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h2">På lager nå</h2>
+        <a class="textlink" href="produkt.html">Se alle mobiler</a>
+      </div>
+      <div class="products">
+        <a class="tile" href="produkt.html">
+          <div class="shot"><span class="shot-note">Produktbilde</span></div>
+          <div class="tags"><span class="tag tag-cobalt">Som ny</span><span class="tag tag-ok">På lager</span></div>
+          <div class="tile-name">Apple iPhone 14 Pro Max</div>
+          <div class="tile-meta small muted">128 GB, svart</div>
+          <div class="price">10 500,-</div>
+        </a>
+        <a class="tile" href="produkt.html">
+          <div class="shot"><span class="shot-note">Produktbilde</span></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div>
+          <div class="tile-name">Apple iPhone 14 Pro</div>
+          <div class="tile-meta small muted">128 GB, svart</div>
+          <div class="price">9 500,-</div>
+        </a>
+        <a class="tile" href="produkt.html">
+          <div class="shot"><span class="shot-note">Produktbilde</span></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div>
+          <div class="tile-name">Samsung Galaxy S23 Ultra</div>
+          <div class="tile-meta small muted">256 GB, svart</div>
+          <div class="price">10 999,-</div>
+        </a>
+        <a class="tile" href="produkt.html">
+          <div class="shot"><span class="shot-note">Produktbilde</span></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div>
+          <div class="tile-name">Apple iPhone 12 mini</div>
+          <div class="tile-meta small muted">128 GB, hvit</div>
+          <div class="price">5 000,-</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-sand" id="reparasjon">
+    <div class="wrap repair-grid">
+      <div>
+        <h2 class="h2">Hva er galt med mobilen?</h2>
+        <p class="lede">Velg modell og feil, så ser du prisen og hvilken delekvalitet du får før du bestiller. Vi reparerer alle merker i tre butikker.</p>
+      </div>
+      <form class="picker" data-picker data-demo>
+        <div class="picker-fields">
+          <div class="field">
+            <label for="merke">Merke</label>
+            <select id="merke" data-brand><option>Apple</option><option>Samsung</option></select>
+          </div>
+          <div class="field">
+            <label for="modell">Modell</label>
+            <select id="modell" data-model></select>
+          </div>
+          <div class="field">
+            <label for="feil">Feil</label>
+            <select id="feil" data-fault><option>Skjermbytte</option><option>Batteribytte</option><option>Ladeport</option><option>Annen feil</option></select>
+          </div>
+        </div>
+        <div class="picker-result">
+          <div>
+            <div class="small muted" data-picker-out aria-live="polite">Skjermbytte på iPhone 14 Pro Max</div>
+            <div class="price"><span class="tbd" title="Prisene fylles inn av butikkene">Fast pris</span></div>
+            <div class="small muted"><span class="tbd" title="Delekvalitet og garanti bekreftes av butikkene">Original eller kompatibel del, med skriftlig garanti</span></div>
+          </div>
+          <button class="btn btn-primary" type="submit">Bestill time</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="klar-til-bruk">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h2">Slik blir mobilen klar til bruk</h2>
+      </div>
+      <ol class="steps">
+        <li><h3 class="h3">Vi lader den</h3><p class="small muted">Du slår den på og bruker den med en gang.</p></li>
+        <li><h3 class="h3">Vi oppdaterer den</h3><p class="small muted">Siste programvare er installert før du får den.</p></li>
+        <li><h3 class="h3">Vi monterer skjermglass</h3><p class="small muted">Rett på plass og uten bobler, gjort av en som kan det.</p></li>
+        <li><h3 class="h3">Vi leverer den</h3><p class="small muted">Samme dag i Oslo, eller klar til henting i butikk.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section band-sand" id="butikker">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h2">Tre butikker i Oslo og på Romerike</h2>
+        <p class="muted">Søndag stengt</p>
+      </div>
+      <div class="shops">
+        <article class="shop">
+          <h3 class="h3">Gunerius, Oslo sentrum</h3>
+          <dl>
+            <dt>Adresse</dt><dd>Storgata 32, 0184 Oslo</dd>
+            <dt>Hverdager</dt><dd>09 til 20</dd>
+            <dt>Lørdag</dt><dd>10 til 18</dd>
+            <dt>Telefon</dt><dd><a href="tel:+4791327911">913 27 911</a></dd>
+          </dl>
+          <a class="textlink" href="#">Vis butikken</a>
+        </article>
+        <article class="shop">
+          <h3 class="h3">Strømmen Storsenter</h3>
+          <dl>
+            <dt>Adresse</dt><dd>Støperiveien 5, 2010 Strømmen</dd>
+            <dt>Hverdager</dt><dd>10 til 21</dd>
+            <dt>Lørdag</dt><dd>10 til 19</dd>
+            <dt>Telefon</dt><dd><a href="tel:+4798811999">988 11 999</a></dd>
+          </dl>
+          <a class="textlink" href="#">Vis butikken</a>
+        </article>
+        <article class="shop">
+          <h3 class="h3">Metro Senter, Lørenskog</h3>
+          <dl>
+            <dt>Adresse</dt><dd>Bibliotekgata 30, 1473 Lørenskog</dd>
+            <dt>Hverdager</dt><dd>10 til 21</dd>
+            <dt>Lørdag</dt><dd>10 til 19</dd>
+            <dt>Telefon</dt><dd><a href="tel:+4745494901">454 94 901</a></dd>
+          </dl>
+          <a class="textlink" href="#">Vis butikken</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-ink on-dark">
+    <div class="wrap split">
+      <div id="innbytte">
+        <h2 class="h2">Bytt inn den gamle mobilen</h2>
+        <p class="muted">Få en verdi på nett, og trekk den fra prisen på den nye. Lever den i butikk, eller <span class="tbd" title="Henting hjemme er planlagt, ikke bekreftet">la oss hente den hjemme hos deg</span>.</p>
+        <a class="btn btn-light" href="#">Sjekk verdien</a>
+      </div>
+      <div id="bedrift">
+        <h2 class="h2">Mobiler til bedriften</h2>
+        <p class="muted">Faktura og kreditt for bedrifter og offentlige virksomheter, og mobiler som kommer ferdig satt opp til de ansatte.</p>
+        <a class="btn btn-light" href="#">Kontakt bedriftssalg</a>
+      </div>
+    </div>
+  </section>
+</main>
