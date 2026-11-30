@@ -1,0 +1,72 @@
+<main id="innhold">
+  <nav class="crumbs" aria-label="Brødsmuler">
+    <div class="wrap"><ol><li><a href="index.html">Forside</a></li><li aria-current="page">Reparasjon</li></ol></div>
+  </nav>
+  <div class="wrap cat-head">
+    <h1 class="h2">Bestill reparasjon</h1>
+    <p class="lede">Du ser prisen og delekvaliteten før du bestiller. Du kan også stikke innom uten time.</p>
+  </div>
+  <form class="wrap book" data-book data-demo>
+    <ol class="book-steps">
+      <li>
+        <h2 class="h3">Hvilken mobil, og hva er galt?</h2>
+        <div class="picker-fields" data-picker>
+          <div class="field"><label for="r-merke">Merke</label><select id="r-merke" data-brand><option>Apple</option><option>Samsung</option></select></div>
+          <div class="field"><label for="r-modell">Modell</label><select id="r-modell" data-model></select></div>
+          <div class="field"><label for="r-feil">Feil</label><select id="r-feil" data-fault><option>Skjermbytte</option><option>Batteribytte</option><option>Ladeport</option><option>Annen feil</option></select></div>
+          <span data-picker-out hidden></span>
+        </div>
+      </li>
+      <li>
+        <h2 class="h3">Velg del</h2>
+        <div class="radios" role="radiogroup" aria-label="Delekvalitet">
+          <label class="radio"><input type="radio" name="del" value="Original del" checked><span><strong>Original del</strong><span class="small muted">Samme del som mobilen kom med.</span></span><span class="price"><span class="tbd" title="Prisene fylles inn av butikkene">Pris</span></span></label>
+          <label class="radio"><input type="radio" name="del" value="Kompatibel del"><span><strong>Kompatibel del</strong><span class="small muted">Rimeligere del fra annen produsent.</span></span><span class="price"><span class="tbd" title="Prisene fylles inn av butikkene">Pris</span></span></label>
+        </div>
+        <p class="small muted" style="margin-top:12px"><span class="tbd" title="Garanti og lånemobil må bekreftes av selskapet">Skriftlig garanti på reparasjonen. Lånemobil mens vi reparerer.</span></p>
+      </li>
+      <li>
+        <h2 class="h3">Velg butikk</h2>
+        <div class="radios" role="radiogroup" aria-label="Butikk">
+          <label class="radio"><input type="radio" name="butikk" value="Gunerius, Oslo sentrum" checked><span><strong>Gunerius, Oslo sentrum</strong><span class="small muted">Storgata 32. Hverdager 09 til 20, lørdag 10 til 18.</span></span></label>
+          <label class="radio"><input type="radio" name="butikk" value="Strømmen Storsenter"><span><strong>Strømmen Storsenter</strong><span class="small muted">Støperiveien 5. Hverdager 10 til 21, lørdag 10 til 19.</span></span></label>
+          <label class="radio"><input type="radio" name="butikk" value="Metro Senter, Lørenskog"><span><strong>Metro Senter, Lørenskog</strong><span class="small muted">Bibliotekgata 30. Hverdager 10 til 21, lørdag 10 til 19.</span></span></label>
+        </div>
+      </li>
+      <li>
+        <h2 class="h3">Velg tid</h2>
+        <div class="field" style="max-width:260px"><label for="r-dag">Dag</label><input id="r-dag" type="date" data-day></div>
+        <div class="opt-label" style="margin-top:18px">Klokkeslett</div>
+        <div class="chips" data-choice="tid" role="group" aria-label="Klokkeslett">
+          <button class="chip" type="button" aria-pressed="true">10:00</button>
+          <button class="chip" type="button" aria-pressed="false">11:00</button>
+          <button class="chip" type="button" aria-pressed="false">12:00</button>
+          <button class="chip" type="button" aria-pressed="false">14:00</button>
+          <button class="chip" type="button" aria-pressed="false">16:00</button>
+          <button class="chip" type="button" aria-pressed="false">18:00</button>
+        </div>
+      </li>
+      <li>
+        <h2 class="h3">Hvem er du?</h2>
+        <div class="picker-fields two">
+          <div class="field"><label for="r-navn">Navn</label><input id="r-navn" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="r-tlf">Mobilnummer</label><input id="r-tlf" type="tel" autocomplete="tel" inputmode="tel" required></div>
+        </div>
+        <p class="small muted" style="margin-top:12px">Vi sender bekreftelse på SMS. Du betaler i butikken når mobilen er ferdig.</p>
+      </li>
+    </ol>
+    <aside class="summary" aria-label="Din bestilling">
+      <h2 class="h3">Din bestilling</h2>
+      <dl>
+        <dt>Mobil</dt><dd data-s="mobil"></dd>
+        <dt>Feil</dt><dd data-s="feil"></dd>
+        <dt>Del</dt><dd data-s="del"></dd>
+        <dt>Butikk</dt><dd data-s="butikk"></dd>
+        <dt>Tid</dt><dd data-s="tid"></dd>
+      </dl>
+      <div class="summary-price"><span>Fast pris</span><span class="price"><span class="tbd" title="Prisene fylles inn av butikkene">Pris</span></span></div>
+      <button class="btn btn-primary btn-block" type="submit">Bestill time</button>
+      <p class="small" data-done role="status" hidden>Timen er valgt. Dette er en designvisning, så ingenting er sendt.</p>
+    </aside>
+  </form>
+</main>

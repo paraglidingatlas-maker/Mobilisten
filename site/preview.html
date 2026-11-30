@@ -366,6 +366,82 @@ button, input, select { font: inherit; color: inherit; }
   .hero-actions .btn { width: 100%; }
   .logo { font-size: 13px; }
 }
+
+/* ---------- Phase 1b: category, repair booking, shop page ---------- */
+.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 8%; }
+.shot:has(img)::before, .shot:has(img) .shot-note { display: none; }
+.linkbtn { background: none; border: 0; padding: 0; cursor: pointer; min-height: 44px; }
+
+.cat-head { padding-top: 24px; padding-bottom: 32px; }
+.cat-head .lede { margin-top: 12px; }
+.cat { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); padding-bottom: clamp(56px, 8vw, 112px); align-items: start; }
+.filters { position: sticky; top: 100px; }
+.filters summary { font-weight: 600; font-size: 1.0625rem; padding: 12px 0; border-top: 1px solid var(--ink); cursor: pointer; display: flex; justify-content: space-between; align-items: center; list-style: none; }
+.filters summary::-webkit-details-marker { display: none; }
+.filters fieldset { border: 0; margin: 0; padding: 14px 0 16px; border-top: 1px solid var(--line); }
+.filters legend { float: left; width: 100%; font-size: 0.875rem; font-weight: 600; padding: 0; margin-bottom: 6px; }
+.check { clear: both; display: flex; align-items: center; gap: 12px; min-height: 40px; font-size: 0.9375rem; cursor: pointer; }
+.check input, .radio input { width: 20px; height: 20px; accent-color: var(--cobalt); flex: none; margin: 0; }
+.cat-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.sort select { height: 44px; min-width: 190px; }
+.products-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tile[hidden] { display: none; }
+.empty { padding: 40px 0; }
+
+.field input[type="text"], .field input[type="tel"], .field input[type="date"] {
+  width: 100%; height: 52px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--ink); background: var(--white);
+}
+.picker-fields.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.book { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: clamp(28px, 5vw, 72px); padding-bottom: clamp(56px, 8vw, 112px); align-items: start; }
+.book-steps { counter-reset: b; }
+.book-steps > li { counter-increment: b; padding: 28px 0 32px 60px; border-top: 1px solid var(--ink); position: relative; }
+.book-steps > li::before { content: counter(b); position: absolute; left: 0; top: 22px; font-size: 2rem; font-weight: 600; line-height: 1.2; color: var(--cobalt); letter-spacing: -0.03em; }
+.book-steps h2 { margin-bottom: 18px; }
+.radios { display: grid; gap: 10px; }
+.radio { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 16px 18px; background: var(--white); border: 1px solid var(--line); border-radius: 14px; cursor: pointer; }
+.radio:has(input:checked) { border-color: var(--cobalt); box-shadow: inset 0 0 0 1px var(--cobalt); }
+.radio strong { display: block; font-weight: 600; }
+.radio .small { display: block; }
+.summary { position: sticky; top: 100px; background: var(--white); border-radius: var(--r-l); padding: 28px; }
+.summary dl { margin: 18px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; font-size: 0.9375rem; }
+.summary dt { color: var(--muted); }
+.summary dd { font-weight: 600; text-align: right; }
+.summary-price { display: flex; justify-content: space-between; align-items: baseline; margin: 20px 0; padding-top: 18px; border-top: 1px solid var(--line); }
+.summary-price .price { font-size: 1.5rem; }
+.summary [data-done] { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--ok-bg); color: var(--ok); }
+
+.store { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(32px, 5vw, 80px); align-items: end; padding-top: clamp(28px, 5vw, 64px); padding-bottom: clamp(48px, 7vw, 96px); }
+.store-title { font-size: clamp(2.25rem, 5.2vw, 4rem); }
+.store-facts { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px 48px; }
+.store-facts dt { font-size: 0.8125rem; color: var(--muted); }
+.store-facts dd { font-weight: 600; font-size: 1.0625rem; }
+.hours { background: var(--cobalt); color: var(--ivory); border-radius: var(--r-l); padding: clamp(28px, 3vw, 40px); }
+.hours table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+.hours th, .hours td { padding: 14px 0; border-top: 1px solid rgba(246, 243, 236, 0.28); text-align: left; font-weight: 400; }
+.hours td { text-align: right; font-weight: 600; }
+.doors-plain { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }
+.doors-plain li { padding-top: 22px; border-top: 1px solid var(--ink); }
+.doors-plain p { margin-top: 8px; }
+.map { height: clamp(220px, 30vw, 420px); border-radius: var(--r-l); background: var(--sand); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.875rem; }
+.shops-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+@media (max-width: 1080px) {
+  .products-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .doors-plain { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+}
+@media (max-width: 860px) {
+  .cat, .book, .store { grid-template-columns: minmax(0, 1fr); }
+  .filters, .summary { position: static; }
+  .picker-fields.two { grid-template-columns: minmax(0, 1fr); }
+  .book-steps > li { padding-left: 0; padding-top: 64px; }
+  .shops-2 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .doors-plain { grid-template-columns: minmax(0, 1fr); }
+  .radio { grid-template-columns: auto 1fr; }
+  .radio .price { grid-column: 2; }
+  .sort select { min-width: 0; }
+}
 </style>
 </head>
 <body>
@@ -389,10 +465,10 @@ button, input, select { font: inherit; color: inherit; }
     </a>
     <nav class="nav" id="meny-forside" aria-label="Hovedmeny">
       <ul>
-        <li><a href="#produkt">Mobiler</a></li>
-        <li><a href="#produkt">Brukt og som ny</a></li>
+        <li><a href="#mobiler">Mobiler</a></li>
+        <li><a href="#mobiler">Brukt og som ny</a></li>
         <li><a href="#forside">Tilbehør</a></li>
-        <li><a href="#forside" data-jump="reparasjon">Reparasjon</a></li>
+        <li><a href="#reparasjon">Reparasjon</a></li>
         <li><a href="#forside" data-jump="innbytte">Innbytte</a></li>
         <li><a href="#forside" data-jump="butikker">Butikker</a></li>
         <li><a href="#forside" data-jump="bedrift">Bedrift</a></li>
@@ -401,8 +477,8 @@ button, input, select { font: inherit; color: inherit; }
     <div class="header-tools">
       <form class="search" role="search" data-demo>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <label class="visually-hidden" for="sok-f">Søk etter mobil eller tilbehør</label>
-        <input id="sok-f" type="search" placeholder="Søk etter mobil">
+        <label class="visually-hidden" for="sok-forside">Søk etter mobil eller tilbehør</label>
+        <input id="sok-forside" type="search" placeholder="Søk etter mobil">
       </form>
       <a class="icon-btn" href="#forside" aria-label="Handlekurv, 0 varer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
@@ -421,8 +497,8 @@ button, input, select { font: inherit; color: inherit; }
         <h1 class="display">Mobilen kommer klar til bruk.</h1>
         <p class="lede">Ladet, oppdatert og med skjermglass montert. Levert samme dag i Oslo, eller hent den i en av våre tre butikker.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#produkt">Se mobiler</a>
-          <a class="btn btn-ghost" href="#forside" data-jump="reparasjon">Bestill reparasjon</a>
+          <a class="btn btn-primary" href="#mobiler">Se mobiler</a>
+          <a class="btn btn-ghost" href="#reparasjon">Bestill reparasjon</a>
         </div>
       </div>
       <aside class="ready on-cobalt" aria-label="Klar til bruk">
@@ -442,9 +518,9 @@ button, input, select { font: inherit; color: inherit; }
   <nav class="doors" aria-label="Hva vil du gjøre?">
     <div class="wrap">
       <ul>
-        <li><a href="#produkt"><span class="h3">Kjøp ny mobil</span><p class="small muted">Apple, Samsung og flere. Uten binding.</p></a></li>
-        <li><a href="#produkt"><span class="h3">Brukt og som ny</span><p class="small muted">Testet, gradert og med garanti.</p></a></li>
-        <li><a href="#forside" data-jump="reparasjon"><span class="h3">Reparer mobilen</span><p class="small muted">Fast pris. Bestill time eller stikk innom.</p></a></li>
+        <li><a href="#mobiler"><span class="h3">Kjøp ny mobil</span><p class="small muted">Apple, Samsung og flere. Uten binding.</p></a></li>
+        <li><a href="#mobiler"><span class="h3">Brukt og som ny</span><p class="small muted">Testet, gradert og med garanti.</p></a></li>
+        <li><a href="#reparasjon"><span class="h3">Reparer mobilen</span><p class="small muted">Fast pris. Bestill time eller stikk innom.</p></a></li>
         <li><a href="#forside" data-jump="innbytte"><span class="h3">Bytt inn den gamle</span><p class="small muted">Få en verdi og trekk den fra prisen.</p></a></li>
       </ul>
     </div>
@@ -454,7 +530,7 @@ button, input, select { font: inherit; color: inherit; }
     <div class="wrap">
       <div class="section-head">
         <h2 class="h2">På lager nå</h2>
-        <a class="textlink" href="#produkt">Se alle mobiler</a>
+        <a class="textlink" href="#mobiler">Se alle mobiler</a>
       </div>
       <div class="products">
         <a class="tile" href="#produkt">
@@ -489,13 +565,13 @@ button, input, select { font: inherit; color: inherit; }
     </div>
   </section>
 
-  <section class="section band-sand" id="reparasjon">
+  <section class="section band-sand" id="reparer">
     <div class="wrap repair-grid">
       <div>
         <h2 class="h2">Hva er galt med mobilen?</h2>
         <p class="lede">Velg modell og feil, så ser du prisen og hvilken delekvalitet du får før du bestiller. Vi reparerer alle merker i tre butikker.</p>
       </div>
-      <form class="picker" data-picker data-demo>
+      <form class="picker" data-picker data-demo data-go="#reparasjon">
         <div class="picker-fields">
           <div class="field">
             <label for="merke">Merke</label>
@@ -551,7 +627,7 @@ button, input, select { font: inherit; color: inherit; }
             <dt>Lørdag</dt><dd>10 til 18</dd>
             <dt>Telefon</dt><dd><a href="tel:+4791327911">913 27 911</a></dd>
           </dl>
-          <a class="textlink" href="#forside">Vis butikken</a>
+          <a class="textlink" href="#butikk">Vis butikken</a>
         </article>
         <article class="shop">
           <h3 class="h3">Strømmen Storsenter</h3>
@@ -605,10 +681,10 @@ button, input, select { font: inherit; color: inherit; }
       <div>
         <h2>Handle</h2>
         <ul>
-          <li><a href="#produkt">Mobiler</a></li>
-          <li><a href="#produkt">Brukt og som ny</a></li>
+          <li><a href="#mobiler">Mobiler</a></li>
+          <li><a href="#mobiler">Brukt og som ny</a></li>
           <li><a href="#forside">Tilbehør</a></li>
-          <li><a href="#forside" data-jump="reparasjon">Reparasjon</a></li>
+          <li><a href="#reparasjon">Reparasjon</a></li>
           <li><a href="#forside" data-jump="innbytte">Innbytte</a></li>
         </ul>
       </div>
@@ -620,6 +696,172 @@ button, input, select { font: inherit; color: inherit; }
           <li><a href="#forside">Reklamasjon</a></li>
           <li><a href="#forside">Salgsvilkår</a></li>
           <li><a href="#forside">Personvern og informasjonskapsler</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Kontakt</h2>
+        <ul>
+          <li><a href="tel:+4722227650">22 22 76 50</a></li>
+          <li><a href="#forside" data-jump="butikker">Butikker og åpningstider</a></li>
+          <li><a href="#forside" data-jump="bedrift">Bedrift</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>Mobilisten drives av Dataspesialisten AS, org.nr. 977 298 725, Bentsebrugata 11, 0476 Oslo</span>
+      <span class="pay" aria-label="Betaling og frakt"><span>Visa</span><span>Mastercard</span><span>Klarna</span><span>Posten</span><span>Bring</span></span>
+    </div>
+  </div>
+</footer>
+</div>
+<div data-view="mobiler" hidden>
+<a class="visually-hidden" href="#innhold-mobiler">Hopp til innhold</a>
+<div class="strip on-dark">
+  <div class="wrap">
+    <ul>
+      <li>Levering samme dag i Oslo</li>
+      <li>Hent i tre butikker</li>
+      <li>Hver mobil kommer klar til bruk</li>
+      <li><a href="tel:+4722227650">Ring 22 22 76 50</a></li>
+    </ul>
+  </div>
+</div>
+<header class="header">
+  <div class="wrap header-row">
+    <a class="logo" href="#forside" aria-label="Mobilisten, til forsiden">
+      <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="logo-word">MOBILISTEN</span>
+    </a>
+    <nav class="nav" id="meny-mobiler" aria-label="Hovedmeny">
+      <ul>
+        <li><a href="#mobiler" aria-current="page">Mobiler</a></li>
+        <li><a href="#mobiler">Brukt og som ny</a></li>
+        <li><a href="#mobiler">Tilbehør</a></li>
+        <li><a href="#reparasjon">Reparasjon</a></li>
+        <li><a href="#forside" data-jump="innbytte">Innbytte</a></li>
+        <li><a href="#forside" data-jump="butikker">Butikker</a></li>
+        <li><a href="#forside" data-jump="bedrift">Bedrift</a></li>
+      </ul>
+    </nav>
+    <div class="header-tools">
+      <form class="search" role="search" data-demo>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="visually-hidden" for="sok-mobiler">Søk etter mobil eller tilbehør</label>
+        <input id="sok-mobiler" type="search" placeholder="Søk etter mobil">
+      </form>
+      <a class="icon-btn" href="#mobiler" aria-label="Handlekurv, 0 varer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="basket-count" aria-hidden="true">0</span>
+      </a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="meny-mobiler" aria-label="Meny">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="innhold-mobiler">
+  <nav class="crumbs" aria-label="Brødsmuler">
+    <div class="wrap"><ol><li><a href="#forside">Forside</a></li><li aria-current="page">Mobiler</li></ol></div>
+  </nav>
+  <div class="wrap cat-head">
+    <h1 class="h2">Mobiler</h1>
+    <p class="lede">Nye og brukte mobiler uten binding. Alle kommer klar til bruk.</p>
+  </div>
+  <div class="wrap cat" data-filter>
+    <aside class="filters" aria-label="Filter">
+      <details open>
+        <summary>Filter <span class="small muted" data-count aria-live="polite"></span></summary>
+        <fieldset><legend>Merke</legend>
+          <label class="check"><input type="checkbox" name="merke" value="Apple"> Apple</label>
+          <label class="check"><input type="checkbox" name="merke" value="Samsung"> Samsung</label>
+        </fieldset>
+        <fieldset><legend>Tilstand</legend>
+          <label class="check"><input type="checkbox" name="tilstand" value="Ny"> Ny</label>
+          <label class="check"><input type="checkbox" name="tilstand" value="Som ny"> Som ny</label>
+          <label class="check"><input type="checkbox" name="tilstand" value="Pent brukt"> Pent brukt</label>
+        </fieldset>
+        <fieldset><legend>Pris</legend>
+          <label class="check"><input type="checkbox" name="pris" value="0-6000"> Under 6 000,-</label>
+          <label class="check"><input type="checkbox" name="pris" value="6000-10000"> 6 000 til 10 000,-</label>
+          <label class="check"><input type="checkbox" name="pris" value="10000-99999"> Over 10 000,-</label>
+        </fieldset>
+        <fieldset><legend>Lagring</legend>
+          <label class="check"><input type="checkbox" name="lagring" value="128"> 128 GB</label>
+          <label class="check"><input type="checkbox" name="lagring" value="256"> 256 GB</label>
+        </fieldset>
+        <fieldset><legend>Farge</legend>
+          <label class="check"><input type="checkbox" name="farge" value="Svart"> Svart</label>
+          <label class="check"><input type="checkbox" name="farge" value="Hvit"> Hvit</label>
+        </fieldset>
+        <button class="textlink linkbtn" type="button" data-reset>Nullstill filter</button>
+      </details>
+    </aside>
+    <div>
+      <div class="cat-bar">
+        <p class="small muted" data-count2></p>
+        <div class="field sort"><label for="sorter" class="visually-hidden">Sorter</label>
+          <select id="sorter" data-sort><option value="pop">Mest populære</option><option value="lav">Lavest pris</option><option value="hoy">Høyest pris</option></select>
+        </div>
+      </div>
+      <div class="products products-3" data-list>
+        <a class="tile" href="#produkt" data-merke="Apple" data-tilstand="Som ny" data-pris="10500" data-lagring="128" data-farge="Svart">
+          <div class="shot"><span class="shot-note">Produktbilde</span></div>
+          <div class="tags"><span class="tag tag-cobalt">Som ny</span><span class="tag tag-ok">På lager</span></div>
+          <div class="tile-name">Apple iPhone 14 Pro Max</div><div class="tile-meta small muted">128 GB, svart</div><div class="price">10 500,-</div>
+        </a>
+        <a class="tile" href="#produkt" data-merke="Apple" data-tilstand="Som ny" data-pris="9500" data-lagring="128" data-farge="Svart">
+          <div class="shot"><span class="shot-note">Produktbilde</span></div>
+          <div class="tags"><span class="tag tag-cobalt">Som ny</span><span class="tag tag-ok">På lager</span></div>
+          <div class="tile-name">Apple iPhone 14 Pro</div><div class="tile-meta small muted">128 GB, svart</div><div class="price">9 500,-</div>
+        </a>
+        <a class="tile" href="#produkt" data-merke="Samsung" data-tilstand="Ny" data-pris="10999" data-lagring="256" data-farge="Svart">
+          <div class="shot"><span class="shot-note">Produktbilde</span></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div>
+          <div class="tile-name">Samsung Galaxy S23 Ultra</div><div class="tile-meta small muted">256 GB, svart</div><div class="price">10 999,-</div>
+        </a>
+        <a class="tile" href="#produkt" data-merke="Samsung" data-tilstand="Som ny" data-pris="9500" data-lagring="128" data-farge="Svart">
+          <div class="shot"><span class="shot-note">Produktbilde</span></div>
+          <div class="tags"><span class="tag tag-cobalt">Som ny</span><span class="tag tag-ok">På lager</span></div>
+          <div class="tile-name">Samsung Galaxy S22 Ultra</div><div class="tile-meta small muted">128 GB, svart</div><div class="price">9 500,-</div>
+        </a>
+        <a class="tile" href="#produkt" data-merke="Apple" data-tilstand="Pent brukt" data-pris="5000" data-lagring="128" data-farge="Hvit">
+          <div class="shot"><span class="shot-note">Produktbilde</span></div>
+          <div class="tags"><span class="tag">Pent brukt</span><span class="tag tag-ok">På lager</span></div>
+          <div class="tile-name">Apple iPhone 12 mini</div><div class="tile-meta small muted">128 GB, hvit</div><div class="price">5 000,-</div>
+        </a>
+      </div>
+      <p class="empty" data-empty hidden>Ingen mobiler passer til filteret. <button class="textlink linkbtn" type="button" data-reset>Nullstill filter</button></p>
+    </div>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#forside" aria-label="Mobilisten, til forsiden">
+          <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="logo-word">MOBILISTEN</span>
+        </a>
+        <p>Norges mobilspesialist. Salg, reparasjon og innbytte av mobiler, på nett og i tre butikker.</p>
+      </div>
+      <div>
+        <h2>Handle</h2>
+        <ul>
+          <li><a href="#mobiler">Mobiler</a></li>
+          <li><a href="#mobiler">Brukt og som ny</a></li>
+          <li><a href="#mobiler">Tilbehør</a></li>
+          <li><a href="#reparasjon">Reparasjon</a></li>
+          <li><a href="#forside" data-jump="innbytte">Innbytte</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Kundeservice</h2>
+        <ul>
+          <li><a href="#mobiler">Levering</a></li>
+          <li><a href="#mobiler">Angrerett og retur</a></li>
+          <li><a href="#mobiler">Reklamasjon</a></li>
+          <li><a href="#mobiler">Salgsvilkår</a></li>
+          <li><a href="#mobiler">Personvern og informasjonskapsler</a></li>
         </ul>
       </div>
       <div>
@@ -658,10 +900,10 @@ button, input, select { font: inherit; color: inherit; }
     </a>
     <nav class="nav" id="meny-produkt" aria-label="Hovedmeny">
       <ul>
-        <li><a href="#produkt" aria-current="page">Mobiler</a></li>
-        <li><a href="#produkt">Brukt og som ny</a></li>
+        <li><a href="#mobiler" aria-current="page">Mobiler</a></li>
+        <li><a href="#mobiler">Brukt og som ny</a></li>
         <li><a href="#produkt">Tilbehør</a></li>
-        <li><a href="#forside" data-jump="reparasjon">Reparasjon</a></li>
+        <li><a href="#reparasjon">Reparasjon</a></li>
         <li><a href="#forside" data-jump="innbytte">Innbytte</a></li>
         <li><a href="#forside" data-jump="butikker">Butikker</a></li>
         <li><a href="#forside" data-jump="bedrift">Bedrift</a></li>
@@ -670,8 +912,8 @@ button, input, select { font: inherit; color: inherit; }
     <div class="header-tools">
       <form class="search" role="search" data-demo>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <label class="visually-hidden" for="sok-p">Søk etter mobil eller tilbehør</label>
-        <input id="sok-p" type="search" placeholder="Søk etter mobil">
+        <label class="visually-hidden" for="sok-produkt">Søk etter mobil eller tilbehør</label>
+        <input id="sok-produkt" type="search" placeholder="Søk etter mobil">
       </form>
       <a class="icon-btn" href="#produkt" aria-label="Handlekurv, 0 varer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
@@ -688,7 +930,7 @@ button, input, select { font: inherit; color: inherit; }
     <div class="wrap">
       <ol>
         <li><a href="#forside">Forside</a></li>
-        <li><a href="#produkt">Mobiler</a></li>
+        <li><a href="#mobiler">Mobiler</a></li>
         <li><a href="#produkt">Apple</a></li>
         <li aria-current="page">iPhone 14 Pro</li>
       </ol>
@@ -753,7 +995,7 @@ button, input, select { font: inherit; color: inherit; }
 
       <div class="buy-cta">
         <button class="btn btn-primary btn-block" type="button">Legg i handlekurv</button>
-        <button class="btn btn-ghost btn-block" type="button">Hent i butikk i dag</button>
+        <a class="btn btn-ghost btn-block" href="#butikk">Hent i butikk i dag</a>
       </div>
 
       <ul class="delivery" aria-label="Levering">
@@ -838,10 +1080,10 @@ button, input, select { font: inherit; color: inherit; }
       <div>
         <h2>Handle</h2>
         <ul>
-          <li><a href="#produkt">Mobiler</a></li>
-          <li><a href="#produkt">Brukt og som ny</a></li>
+          <li><a href="#mobiler">Mobiler</a></li>
+          <li><a href="#mobiler">Brukt og som ny</a></li>
           <li><a href="#produkt">Tilbehør</a></li>
-          <li><a href="#forside" data-jump="reparasjon">Reparasjon</a></li>
+          <li><a href="#reparasjon">Reparasjon</a></li>
           <li><a href="#forside" data-jump="innbytte">Innbytte</a></li>
         </ul>
       </div>
@@ -853,6 +1095,310 @@ button, input, select { font: inherit; color: inherit; }
           <li><a href="#produkt">Reklamasjon</a></li>
           <li><a href="#produkt">Salgsvilkår</a></li>
           <li><a href="#produkt">Personvern og informasjonskapsler</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Kontakt</h2>
+        <ul>
+          <li><a href="tel:+4722227650">22 22 76 50</a></li>
+          <li><a href="#forside" data-jump="butikker">Butikker og åpningstider</a></li>
+          <li><a href="#forside" data-jump="bedrift">Bedrift</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>Mobilisten drives av Dataspesialisten AS, org.nr. 977 298 725, Bentsebrugata 11, 0476 Oslo</span>
+      <span class="pay" aria-label="Betaling og frakt"><span>Visa</span><span>Mastercard</span><span>Klarna</span><span>Posten</span><span>Bring</span></span>
+    </div>
+  </div>
+</footer>
+</div>
+<div data-view="reparasjon" hidden>
+<a class="visually-hidden" href="#innhold-reparasjon">Hopp til innhold</a>
+<div class="strip on-dark">
+  <div class="wrap">
+    <ul>
+      <li>Levering samme dag i Oslo</li>
+      <li>Hent i tre butikker</li>
+      <li>Hver mobil kommer klar til bruk</li>
+      <li><a href="tel:+4722227650">Ring 22 22 76 50</a></li>
+    </ul>
+  </div>
+</div>
+<header class="header">
+  <div class="wrap header-row">
+    <a class="logo" href="#forside" aria-label="Mobilisten, til forsiden">
+      <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="logo-word">MOBILISTEN</span>
+    </a>
+    <nav class="nav" id="meny-reparasjon" aria-label="Hovedmeny">
+      <ul>
+        <li><a href="#mobiler">Mobiler</a></li>
+        <li><a href="#mobiler">Brukt og som ny</a></li>
+        <li><a href="#reparasjon">Tilbehør</a></li>
+        <li><a href="#reparasjon" aria-current="page">Reparasjon</a></li>
+        <li><a href="#forside" data-jump="innbytte">Innbytte</a></li>
+        <li><a href="#forside" data-jump="butikker">Butikker</a></li>
+        <li><a href="#forside" data-jump="bedrift">Bedrift</a></li>
+      </ul>
+    </nav>
+    <div class="header-tools">
+      <form class="search" role="search" data-demo>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="visually-hidden" for="sok-reparasjon">Søk etter mobil eller tilbehør</label>
+        <input id="sok-reparasjon" type="search" placeholder="Søk etter mobil">
+      </form>
+      <a class="icon-btn" href="#reparasjon" aria-label="Handlekurv, 0 varer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="basket-count" aria-hidden="true">0</span>
+      </a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="meny-reparasjon" aria-label="Meny">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="innhold-reparasjon">
+  <nav class="crumbs" aria-label="Brødsmuler">
+    <div class="wrap"><ol><li><a href="#forside">Forside</a></li><li aria-current="page">Reparasjon</li></ol></div>
+  </nav>
+  <div class="wrap cat-head">
+    <h1 class="h2">Bestill reparasjon</h1>
+    <p class="lede">Du ser prisen og delekvaliteten før du bestiller. Du kan også stikke innom uten time.</p>
+  </div>
+  <form class="wrap book" data-book data-demo>
+    <ol class="book-steps">
+      <li>
+        <h2 class="h3">Hvilken mobil, og hva er galt?</h2>
+        <div class="picker-fields" data-picker>
+          <div class="field"><label for="r-merke">Merke</label><select id="r-merke" data-brand><option>Apple</option><option>Samsung</option></select></div>
+          <div class="field"><label for="r-modell">Modell</label><select id="r-modell" data-model></select></div>
+          <div class="field"><label for="r-feil">Feil</label><select id="r-feil" data-fault><option>Skjermbytte</option><option>Batteribytte</option><option>Ladeport</option><option>Annen feil</option></select></div>
+          <span data-picker-out hidden></span>
+        </div>
+      </li>
+      <li>
+        <h2 class="h3">Velg del</h2>
+        <div class="radios" role="radiogroup" aria-label="Delekvalitet">
+          <label class="radio"><input type="radio" name="del" value="Original del" checked><span><strong>Original del</strong><span class="small muted">Samme del som mobilen kom med.</span></span><span class="price"><span class="tbd" title="Prisene fylles inn av butikkene">Pris</span></span></label>
+          <label class="radio"><input type="radio" name="del" value="Kompatibel del"><span><strong>Kompatibel del</strong><span class="small muted">Rimeligere del fra annen produsent.</span></span><span class="price"><span class="tbd" title="Prisene fylles inn av butikkene">Pris</span></span></label>
+        </div>
+        <p class="small muted" style="margin-top:12px"><span class="tbd" title="Garanti og lånemobil må bekreftes av selskapet">Skriftlig garanti på reparasjonen. Lånemobil mens vi reparerer.</span></p>
+      </li>
+      <li>
+        <h2 class="h3">Velg butikk</h2>
+        <div class="radios" role="radiogroup" aria-label="Butikk">
+          <label class="radio"><input type="radio" name="butikk" value="Gunerius, Oslo sentrum" checked><span><strong>Gunerius, Oslo sentrum</strong><span class="small muted">Storgata 32. Hverdager 09 til 20, lørdag 10 til 18.</span></span></label>
+          <label class="radio"><input type="radio" name="butikk" value="Strømmen Storsenter"><span><strong>Strømmen Storsenter</strong><span class="small muted">Støperiveien 5. Hverdager 10 til 21, lørdag 10 til 19.</span></span></label>
+          <label class="radio"><input type="radio" name="butikk" value="Metro Senter, Lørenskog"><span><strong>Metro Senter, Lørenskog</strong><span class="small muted">Bibliotekgata 30. Hverdager 10 til 21, lørdag 10 til 19.</span></span></label>
+        </div>
+      </li>
+      <li>
+        <h2 class="h3">Velg tid</h2>
+        <div class="field" style="max-width:260px"><label for="r-dag">Dag</label><input id="r-dag" type="date" data-day></div>
+        <div class="opt-label" style="margin-top:18px">Klokkeslett</div>
+        <div class="chips" data-choice="tid" role="group" aria-label="Klokkeslett">
+          <button class="chip" type="button" aria-pressed="true">10:00</button>
+          <button class="chip" type="button" aria-pressed="false">11:00</button>
+          <button class="chip" type="button" aria-pressed="false">12:00</button>
+          <button class="chip" type="button" aria-pressed="false">14:00</button>
+          <button class="chip" type="button" aria-pressed="false">16:00</button>
+          <button class="chip" type="button" aria-pressed="false">18:00</button>
+        </div>
+      </li>
+      <li>
+        <h2 class="h3">Hvem er du?</h2>
+        <div class="picker-fields two">
+          <div class="field"><label for="r-navn">Navn</label><input id="r-navn" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="r-tlf">Mobilnummer</label><input id="r-tlf" type="tel" autocomplete="tel" inputmode="tel" required></div>
+        </div>
+        <p class="small muted" style="margin-top:12px">Vi sender bekreftelse på SMS. Du betaler i butikken når mobilen er ferdig.</p>
+      </li>
+    </ol>
+    <aside class="summary" aria-label="Din bestilling">
+      <h2 class="h3">Din bestilling</h2>
+      <dl>
+        <dt>Mobil</dt><dd data-s="mobil"></dd>
+        <dt>Feil</dt><dd data-s="feil"></dd>
+        <dt>Del</dt><dd data-s="del"></dd>
+        <dt>Butikk</dt><dd data-s="butikk"></dd>
+        <dt>Tid</dt><dd data-s="tid"></dd>
+      </dl>
+      <div class="summary-price"><span>Fast pris</span><span class="price"><span class="tbd" title="Prisene fylles inn av butikkene">Pris</span></span></div>
+      <button class="btn btn-primary btn-block" type="submit">Bestill time</button>
+      <p class="small" data-done role="status" hidden>Timen er valgt. Dette er en designvisning, så ingenting er sendt.</p>
+    </aside>
+  </form>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#forside" aria-label="Mobilisten, til forsiden">
+          <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="logo-word">MOBILISTEN</span>
+        </a>
+        <p>Norges mobilspesialist. Salg, reparasjon og innbytte av mobiler, på nett og i tre butikker.</p>
+      </div>
+      <div>
+        <h2>Handle</h2>
+        <ul>
+          <li><a href="#mobiler">Mobiler</a></li>
+          <li><a href="#mobiler">Brukt og som ny</a></li>
+          <li><a href="#reparasjon">Tilbehør</a></li>
+          <li><a href="#reparasjon" aria-current="page">Reparasjon</a></li>
+          <li><a href="#forside" data-jump="innbytte">Innbytte</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Kundeservice</h2>
+        <ul>
+          <li><a href="#reparasjon">Levering</a></li>
+          <li><a href="#reparasjon">Angrerett og retur</a></li>
+          <li><a href="#reparasjon">Reklamasjon</a></li>
+          <li><a href="#reparasjon">Salgsvilkår</a></li>
+          <li><a href="#reparasjon">Personvern og informasjonskapsler</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Kontakt</h2>
+        <ul>
+          <li><a href="tel:+4722227650">22 22 76 50</a></li>
+          <li><a href="#forside" data-jump="butikker">Butikker og åpningstider</a></li>
+          <li><a href="#forside" data-jump="bedrift">Bedrift</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>Mobilisten drives av Dataspesialisten AS, org.nr. 977 298 725, Bentsebrugata 11, 0476 Oslo</span>
+      <span class="pay" aria-label="Betaling og frakt"><span>Visa</span><span>Mastercard</span><span>Klarna</span><span>Posten</span><span>Bring</span></span>
+    </div>
+  </div>
+</footer>
+</div>
+<div data-view="butikk" hidden>
+<a class="visually-hidden" href="#innhold-butikk">Hopp til innhold</a>
+<div class="strip on-dark">
+  <div class="wrap">
+    <ul>
+      <li>Levering samme dag i Oslo</li>
+      <li>Hent i tre butikker</li>
+      <li>Hver mobil kommer klar til bruk</li>
+      <li><a href="tel:+4722227650">Ring 22 22 76 50</a></li>
+    </ul>
+  </div>
+</div>
+<header class="header">
+  <div class="wrap header-row">
+    <a class="logo" href="#forside" aria-label="Mobilisten, til forsiden">
+      <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="logo-word">MOBILISTEN</span>
+    </a>
+    <nav class="nav" id="meny-butikk" aria-label="Hovedmeny">
+      <ul>
+        <li><a href="#mobiler">Mobiler</a></li>
+        <li><a href="#mobiler">Brukt og som ny</a></li>
+        <li><a href="#butikk">Tilbehør</a></li>
+        <li><a href="#reparasjon">Reparasjon</a></li>
+        <li><a href="#forside" data-jump="innbytte">Innbytte</a></li>
+        <li><a href="#forside" data-jump="butikker" aria-current="page">Butikker</a></li>
+        <li><a href="#forside" data-jump="bedrift">Bedrift</a></li>
+      </ul>
+    </nav>
+    <div class="header-tools">
+      <form class="search" role="search" data-demo>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="visually-hidden" for="sok-butikk">Søk etter mobil eller tilbehør</label>
+        <input id="sok-butikk" type="search" placeholder="Søk etter mobil">
+      </form>
+      <a class="icon-btn" href="#butikk" aria-label="Handlekurv, 0 varer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="basket-count" aria-hidden="true">0</span>
+      </a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="meny-butikk" aria-label="Meny">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="innhold-butikk">
+  <nav class="crumbs" aria-label="Brødsmuler">
+    <div class="wrap"><ol><li><a href="#forside">Forside</a></li><li><a href="#forside" data-jump="butikker">Butikker</a></li><li aria-current="page">Gunerius</li></ol></div>
+  </nav>
+  <div class="wrap store">
+    <div>
+      <h1 class="display store-title">Gunerius, Oslo sentrum</h1>
+      <p class="lede" style="margin-top:20px">Kjøp, hent, reparer og bytt inn mobilen midt i Oslo. Du finner oss i Gunerius Shoppingsenter i Storgata.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#reparasjon">Bestill reparasjon her</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Storgata+32%2C+0184+Oslo">Vis vei</a>
+      </div>
+      <dl class="store-facts">
+        <div><dt>Adresse</dt><dd>Storgata 32, 0184 Oslo</dd></div>
+        <div><dt>Telefon</dt><dd><a href="tel:+4791327911">913 27 911</a></dd></div>
+      </dl>
+    </div>
+    <div class="hours on-cobalt">
+      <h2 class="h3">Åpningstider</h2>
+      <table>
+        <tbody>
+          <tr><th scope="row">Mandag til fredag</th><td>09 til 20</td></tr>
+          <tr><th scope="row">Lørdag</th><td>10 til 18</td></tr>
+          <tr><th scope="row">Søndag</th><td>Stengt</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <section class="section band-sand">
+    <div class="wrap">
+      <div class="section-head"><h2 class="h2">Dette gjør vi i butikken</h2></div>
+      <ul class="doors-plain">
+        <li><h3 class="h3">Salg og henting</h3><p class="small muted">Bestill på nett og hent mobilen klar til bruk, eller kjøp den over disk.</p></li>
+        <li><h3 class="h3">Reparasjon</h3><p class="small muted">Skjermbytte, batteribytte og feilretting på alle merker. Med eller uten time.</p></li>
+        <li><h3 class="h3">Innbytte</h3><p class="small muted">Ta med den gamle mobilen og få verdien trukket fra den nye.</p></li>
+        <li><h3 class="h3">Tilbehør</h3><p class="small muted">Deksler, skjermglass, ladere og lyd. Vi monterer skjermglasset for deg.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="map" role="img" aria-label="Kart over Storgata 32, Oslo"><span>Kart: Storgata 32, Oslo</span></div>
+      <div class="section-head" style="margin-top:56px"><h2 class="h2">Andre butikker</h2></div>
+      <div class="shops shops-2">
+        <article class="shop"><h3 class="h3">Strømmen Storsenter</h3><p class="small muted" style="margin-top:8px">Støperiveien 5, 2010 Strømmen. Hverdager 10 til 21, lørdag 10 til 19.</p><a class="textlink" href="#butikk">Vis butikken</a></article>
+        <article class="shop"><h3 class="h3">Metro Senter, Lørenskog</h3><p class="small muted" style="margin-top:8px">Bibliotekgata 30, 1473 Lørenskog. Hverdager 10 til 21, lørdag 10 til 19.</p><a class="textlink" href="#butikk">Vis butikken</a></article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#forside" aria-label="Mobilisten, til forsiden">
+          <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="logo-word">MOBILISTEN</span>
+        </a>
+        <p>Norges mobilspesialist. Salg, reparasjon og innbytte av mobiler, på nett og i tre butikker.</p>
+      </div>
+      <div>
+        <h2>Handle</h2>
+        <ul>
+          <li><a href="#mobiler">Mobiler</a></li>
+          <li><a href="#mobiler">Brukt og som ny</a></li>
+          <li><a href="#butikk">Tilbehør</a></li>
+          <li><a href="#reparasjon">Reparasjon</a></li>
+          <li><a href="#forside" data-jump="innbytte">Innbytte</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Kundeservice</h2>
+        <ul>
+          <li><a href="#butikk">Levering</a></li>
+          <li><a href="#butikk">Angrerett og retur</a></li>
+          <li><a href="#butikk">Reklamasjon</a></li>
+          <li><a href="#butikk">Salgsvilkår</a></li>
+          <li><a href="#butikk">Personvern og informasjonskapsler</a></li>
         </ul>
       </div>
       <div>
@@ -916,6 +1462,7 @@ button, input, select { font: inherit; color: inherit; }
     }
     function show() {
       out.textContent = fault.value + ' på ' + model.value;
+      picker.dispatchEvent(new CustomEvent('picked', { bubbles: true }));
     }
     brand.addEventListener('change', function () { fillModels(); show(); });
     model.addEventListener('change', show);
@@ -924,9 +1471,89 @@ button, input, select { font: inherit; color: inherit; }
     show();
   });
 
+  // Category filters and sorting
+  document.querySelectorAll('[data-filter]').forEach(function (root) {
+    var list = root.querySelector('[data-list]');
+    var tiles = Array.prototype.slice.call(list.querySelectorAll('.tile'));
+    var empty = root.querySelector('[data-empty]');
+    var sort = root.querySelector('[data-sort]');
+    function apply() {
+      var picked = {};
+      root.querySelectorAll('.filters input:checked').forEach(function (i) {
+        (picked[i.name] = picked[i.name] || []).push(i.value);
+      });
+      var n = 0;
+      tiles.forEach(function (t) {
+        var ok = Object.keys(picked).every(function (k) {
+          if (k === 'pris') {
+            var p = +t.getAttribute('data-pris');
+            return picked[k].some(function (r) { var a = r.split('-'); return p >= +a[0] && p < +a[1]; });
+          }
+          return picked[k].indexOf(t.getAttribute('data-' + k)) > -1;
+        });
+        t.hidden = !ok;
+        if (ok) n++;
+      });
+      var text = n + (n === 1 ? ' mobil' : ' mobiler');
+      root.querySelectorAll('[data-count], [data-count2]').forEach(function (el) { el.textContent = text; });
+      empty.hidden = n > 0;
+    }
+    function order() {
+      var v = sort.value;
+      var sorted = tiles.slice();
+      if (v !== 'pop') sorted.sort(function (a, b) {
+        var d = +a.getAttribute('data-pris') - +b.getAttribute('data-pris');
+        return v === 'lav' ? d : -d;
+      });
+      sorted.forEach(function (t) { list.appendChild(t); });
+    }
+    root.addEventListener('change', function (e) {
+      if (e.target === sort) order(); else apply();
+    });
+    root.querySelectorAll('[data-reset]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        root.querySelectorAll('.filters input').forEach(function (i) { i.checked = false; });
+        apply();
+      });
+    });
+    if (window.matchMedia('(max-width: 860px)').matches) root.querySelector('.filters details').open = false;
+    apply();
+  });
+
+  // Repair booking summary
+  document.querySelectorAll('[data-book]').forEach(function (form) {
+    var day = form.querySelector('[data-day]');
+    var d = new Date(); d.setDate(d.getDate() + 1);
+    if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+    day.value = d.toISOString().slice(0, 10);
+    day.min = new Date().toISOString().slice(0, 10);
+    var done = form.querySelector('[data-done]');
+    function set(k, v) { form.querySelector('[data-s="' + k + '"]').textContent = v; }
+    function sum() {
+      set('mobil', form.querySelector('[data-model]').value);
+      set('feil', form.querySelector('[data-fault]').value);
+      set('del', form.querySelector('input[name="del"]:checked').value);
+      set('butikk', form.querySelector('input[name="butikk"]:checked').value);
+      var t = form.querySelector('[data-choice="tid"] [aria-pressed="true"]');
+      var dt = new Date(day.value + 'T12:00:00');
+      var dayText = isNaN(dt) ? '' : dt.toLocaleDateString('nb-NO', { weekday: 'long', day: 'numeric', month: 'long' });
+      set('tid', dayText + (t ? ' kl. ' + t.textContent.trim() : ''));
+      done.hidden = true;
+    }
+    form.addEventListener('change', sum);
+    form.addEventListener('picked', sum);
+    form.addEventListener('click', function (e) { if (e.target.closest('.chip')) setTimeout(sum, 0); });
+    form.addEventListener('submit', function () { done.hidden = false; });
+    sum();
+  });
+
   // Forms have nowhere to go in the design preview
   document.querySelectorAll('form[data-demo]').forEach(function (f) {
-    f.addEventListener('submit', function (e) { e.preventDefault(); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var go = f.getAttribute('data-go');
+      if (go) location.href = go;
+    });
   });
 })();
 </script>
@@ -934,7 +1561,8 @@ button, input, select { font: inherit; color: inherit; }
 (function () {
   var jump = null;
   function show() {
-    var v = location.hash === '#produkt' ? 'produkt' : 'forside';
+    var v = location.hash.slice(1);
+    if (!document.querySelector('[data-view="' + v + '"]')) v = 'forside';
     document.querySelectorAll('[data-view]').forEach(function (el) { el.hidden = el.getAttribute('data-view') !== v; });
     var t = jump && document.getElementById(jump);
     jump = null;

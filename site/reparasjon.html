@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bestill mobilreparasjon – Mobilisten</title>
+<meta name="description" content="Skjermbytte, batteribytte og feilretting på alle merker. Fast pris og oppgitt delekvalitet. Bestill time i Oslo, Strømmen eller Lørenskog.">
+<meta name="theme-color" content="#F6F3EC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/mobilisten.css">
+</head>
+<body>
+<a class="visually-hidden" href="#innhold">Hopp til innhold</a>
+<div class="strip on-dark">
+  <div class="wrap">
+    <ul>
+      <li>Levering samme dag i Oslo</li>
+      <li>Hent i tre butikker</li>
+      <li>Hver mobil kommer klar til bruk</li>
+      <li><a href="tel:+4722227650">Ring 22 22 76 50</a></li>
+    </ul>
+  </div>
+</div>
+<header class="header">
+  <div class="wrap header-row">
+    <a class="logo" href="index.html" aria-label="Mobilisten, til forsiden">
+      <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="logo-word">MOBILISTEN</span>
+    </a>
+    <nav class="nav" id="meny" aria-label="Hovedmeny">
+      <ul>
+        <li><a href="mobiler.html">Mobiler</a></li>
+        <li><a href="mobiler.html">Brukt og som ny</a></li>
+        <li><a href="#">Tilbehør</a></li>
+        <li><a href="reparasjon.html" aria-current="page">Reparasjon</a></li>
+        <li><a href="index.html#innbytte">Innbytte</a></li>
+        <li><a href="index.html#butikker">Butikker</a></li>
+        <li><a href="index.html#bedrift">Bedrift</a></li>
+      </ul>
+    </nav>
+    <div class="header-tools">
+      <form class="search" role="search" data-demo>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="visually-hidden" for="sok">Søk etter mobil eller tilbehør</label>
+        <input id="sok" type="search" placeholder="Søk etter mobil">
+      </form>
+      <a class="icon-btn" href="#" aria-label="Handlekurv, 0 varer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="basket-count" aria-hidden="true">0</span>
+      </a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="meny" aria-label="Meny">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="innhold">
+  <nav class="crumbs" aria-label="Brødsmuler">
+    <div class="wrap"><ol><li><a href="index.html">Forside</a></li><li aria-current="page">Reparasjon</li></ol></div>
+  </nav>
+  <div class="wrap cat-head">
+    <h1 class="h2">Bestill reparasjon</h1>
+    <p class="lede">Du ser prisen og delekvaliteten før du bestiller. Du kan også stikke innom uten time.</p>
+  </div>
+  <form class="wrap book" data-book data-demo>
+    <ol class="book-steps">
+      <li>
+        <h2 class="h3">Hvilken mobil, og hva er galt?</h2>
+        <div class="picker-fields" data-picker>
+          <div class="field"><label for="r-merke">Merke</label><select id="r-merke" data-brand><option>Apple</option><option>Samsung</option></select></div>
+          <div class="field"><label for="r-modell">Modell</label><select id="r-modell" data-model></select></div>
+          <div class="field"><label for="r-feil">Feil</label><select id="r-feil" data-fault><option>Skjermbytte</option><option>Batteribytte</option><option>Ladeport</option><option>Annen feil</option></select></div>
+          <span data-picker-out hidden></span>
+        </div>
+      </li>
+      <li>
+        <h2 class="h3">Velg del</h2>
+        <div class="radios" role="radiogroup" aria-label="Delekvalitet">
+          <label class="radio"><input type="radio" name="del" value="Original del" checked><span><strong>Original del</strong><span class="small muted">Samme del som mobilen kom med.</span></span><span class="price"><span class="tbd" title="Prisene fylles inn av butikkene">Pris</span></span></label>
+          <label class="radio"><input type="radio" name="del" value="Kompatibel del"><span><strong>Kompatibel del</strong><span class="small muted">Rimeligere del fra annen produsent.</span></span><span class="price"><span class="tbd" title="Prisene fylles inn av butikkene">Pris</span></span></label>
+        </div>
+        <p class="small muted" style="margin-top:12px"><span class="tbd" title="Garanti og lånemobil må bekreftes av selskapet">Skriftlig garanti på reparasjonen. Lånemobil mens vi reparerer.</span></p>
+      </li>
+      <li>
+        <h2 class="h3">Velg butikk</h2>
+        <div class="radios" role="radiogroup" aria-label="Butikk">
+          <label class="radio"><input type="radio" name="butikk" value="Gunerius, Oslo sentrum" checked><span><strong>Gunerius, Oslo sentrum</strong><span class="small muted">Storgata 32. Hverdager 09 til 20, lørdag 10 til 18.</span></span></label>
+          <label class="radio"><input type="radio" name="butikk" value="Strømmen Storsenter"><span><strong>Strømmen Storsenter</strong><span class="small muted">Støperiveien 5. Hverdager 10 til 21, lørdag 10 til 19.</span></span></label>
+          <label class="radio"><input type="radio" name="butikk" value="Metro Senter, Lørenskog"><span><strong>Metro Senter, Lørenskog</strong><span class="small muted">Bibliotekgata 30. Hverdager 10 til 21, lørdag 10 til 19.</span></span></label>
+        </div>
+      </li>
+      <li>
+        <h2 class="h3">Velg tid</h2>
+        <div class="field" style="max-width:260px"><label for="r-dag">Dag</label><input id="r-dag" type="date" data-day></div>
+        <div class="opt-label" style="margin-top:18px">Klokkeslett</div>
+        <div class="chips" data-choice="tid" role="group" aria-label="Klokkeslett">
+          <button class="chip" type="button" aria-pressed="true">10:00</button>
+          <button class="chip" type="button" aria-pressed="false">11:00</button>
+          <button class="chip" type="button" aria-pressed="false">12:00</button>
+          <button class="chip" type="button" aria-pressed="false">14:00</button>
+          <button class="chip" type="button" aria-pressed="false">16:00</button>
+          <button class="chip" type="button" aria-pressed="false">18:00</button>
+        </div>
+      </li>
+      <li>
+        <h2 class="h3">Hvem er du?</h2>
+        <div class="picker-fields two">
+          <div class="field"><label for="r-navn">Navn</label><input id="r-navn" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="r-tlf">Mobilnummer</label><input id="r-tlf" type="tel" autocomplete="tel" inputmode="tel" required></div>
+        </div>
+        <p class="small muted" style="margin-top:12px">Vi sender bekreftelse på SMS. Du betaler i butikken når mobilen er ferdig.</p>
+      </li>
+    </ol>
+    <aside class="summary" aria-label="Din bestilling">
+      <h2 class="h3">Din bestilling</h2>
+      <dl>
+        <dt>Mobil</dt><dd data-s="mobil"></dd>
+        <dt>Feil</dt><dd data-s="feil"></dd>
+        <dt>Del</dt><dd data-s="del"></dd>
+        <dt>Butikk</dt><dd data-s="butikk"></dd>
+        <dt>Tid</dt><dd data-s="tid"></dd>
+      </dl>
+      <div class="summary-price"><span>Fast pris</span><span class="price"><span class="tbd" title="Prisene fylles inn av butikkene">Pris</span></span></div>
+      <button class="btn btn-primary btn-block" type="submit">Bestill time</button>
+      <p class="small" data-done role="status" hidden>Timen er valgt. Dette er en designvisning, så ingenting er sendt.</p>
+    </aside>
+  </form>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="index.html" aria-label="Mobilisten, til forsiden">
+          <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="logo-word">MOBILISTEN</span>
+        </a>
+        <p>Norges mobilspesialist. Salg, reparasjon og innbytte av mobiler, på nett og i tre butikker.</p>
+      </div>
+      <div>
+        <h2>Handle</h2>
+        <ul>
+          <li><a href="mobiler.html">Mobiler</a></li>
+          <li><a href="mobiler.html">Brukt og som ny</a></li>
+          <li><a href="#">Tilbehør</a></li>
+          <li><a href="reparasjon.html" aria-current="page">Reparasjon</a></li>
+          <li><a href="index.html#innbytte">Innbytte</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Kundeservice</h2>
+        <ul>
+          <li><a href="#">Levering</a></li>
+          <li><a href="#">Angrerett og retur</a></li>
+          <li><a href="#">Reklamasjon</a></li>
+          <li><a href="#">Salgsvilkår</a></li>
+          <li><a href="#">Personvern og informasjonskapsler</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Kontakt</h2>
+        <ul>
+          <li><a href="tel:+4722227650">22 22 76 50</a></li>
+          <li><a href="index.html#butikker">Butikker og åpningstider</a></li>
+          <li><a href="index.html#bedrift">Bedrift</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>Mobilisten drives av Dataspesialisten AS, org.nr. 977 298 725, Bentsebrugata 11, 0476 Oslo</span>
+      <span class="pay" aria-label="Betaling og frakt"><span>Visa</span><span>Mastercard</span><span>Klarna</span><span>Posten</span><span>Bring</span></span>
+    </div>
+  </div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>
