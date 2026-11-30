@@ -17,12 +17,47 @@ Design for mobilisten.no, by Agent 2 (Byggeren). Phase 1: page templates, for ap
 - `handlekurv.html`, `kasse.html`: basket and checkout
 - `preview.html`: all pages in one file, for viewing anywhere
 
+Added in the second round (30 Nov 2026):
+
+- `brukt.html`: used phones with grade filter. `gradering.html`: what the grades mean (draft)
+- `mobiler-apple.html`, `-samsung`, `-google`, `-motorola`, `-nokia`, `-doro`, `-crosscall`, `-fairphone`: brand pages
+- `knappetelefoner.html`, `seniortelefoner.html`, `robuste-mobiler.html`: type pages
+- `butikker.html`: the three shops on one page
+- `tilbehor-produkt.html`: accessory product page (example: dbramante1928 Oslo)
+- `reparasjon-priser.html`: the full repair price list, with brand buttons and model search. `reparasjon-iphone-14-pro.html`: repair page for one model. `reparasjon-garanti.html`: repair warranty (draft)
+- `om-oss.html`, `betaling.html`, `sporsmal.html`, `informasjonskapsler.html`
+- `sok.html`: search that works, over phones, accessories, repair models and pages
+- `takk.html`: order confirmation. `404.html`: page not found
+- Cookie banner on every page (`src/_cookie.html`), with "Bare nødvendige" and "Godta alle" as equal buttons
+
+## Pages made from data
+
+The used, brand and type pages are not written by hand. `build.py` reads `content/produkter-rene.csv` and makes one tile per model (storage and colour are variants). To change which phones show, change the list (or the rules in `content/rens_navn.py`) and build again. Shown: every phone marked `ja`, plus the newest models that only exist as operator variants (iPhone 16, 17 and 18, Pixel 11). 13 models have no usable photo on the webshop and show "Bilde kommer".
+
+## Hidden data for Google and the price sites
+
+`build.py` writes schema.org data (JSON-LD) into the head of each page:
+
+- Every page with a breadcrumb: BreadcrumbList
+- Front page: Organization (with the 14-day return policy) and WebSite with search
+- Shop pages: MobilePhoneStore with address, phone and opening hours
+- `produkt.html` and `tilbehor-produkt.html`: Product with one Offer (price in NOK, stock, condition, return policy)
+- `sporsmal.html`: FAQPage
+
+Left out on purpose until the company confirms them: EAN (gtin), delivery rates and times (shippingDetails), return fees. "Som ny" is sent as used condition until it is clear whether those phones are refurbished. The data uses the final addresses on mobilisten.no.
+
+## Before launch
+
+- Remove `<meta name="robots" content="noindex">` in `build.py` (it keeps the design copy out of Google) and set `SHARE` to `https://mobilisten.no/`.
+- The share picture for WhatsApp and other apps is `img/del.jpg` (1200 x 630).
+
 ## Files
 
 - `css/mobilisten.css`: the design system (colours, type, components, motion)
 - `js/site.js`: menu, pickers, filters, smooth scrolling, reveals, pinned gallery
 - `js/lenis.min.js`: Lenis 1.3.29 (smooth scrolling, MIT licence), hosted with the site
 - `js/modeller.js`: repair models, made by `build.py` from `content/reparasjon-modeller.csv`
+- `js/sok.js`: the search index, made by `build.py`
 - `src/` and `build.py`: the page parts. Edit files in `src/`, then run `python3 site/build.py`.
 
 ## What is real and what is not

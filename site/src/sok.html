@@ -1,0 +1,22 @@
+<main id="innhold">
+  <nav class="crumbs" aria-label="Brødsmuler">
+    <div class="wrap"><ol><li><a href="index.html">Forside</a></li><li aria-current="page">Søk</li></ol></div>
+  </nav>
+  <div class="wrap cat-head">
+    <h1 class="h2">Søk</h1>
+    <form class="search search-big" role="search" action="sok.html" method="get" data-search>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <label class="visually-hidden" for="sok-stor{{ID}}">Søk etter mobil, tilbehør eller reparasjon</label>
+      <input id="sok-stor{{ID}}" type="search" name="q" placeholder="Søk etter mobil, tilbehør eller reparasjon" data-search-input>
+      <button class="btn btn-primary" type="submit">Søk</button>
+    </form>
+    <p class="small muted" style="margin-top:16px" data-search-count aria-live="polite">Skriv hva du leter etter.</p>
+  </div>
+  <div class="wrap results" data-search-results style="padding-bottom:clamp(56px,8vw,112px)">
+    <ul class="help-links" data-search-start style="margin-top:0">
+      <li><a href="mobiler.html"><span class="h3">Mobiler</span><span class="small muted">Nye mobiler uten binding.</span></a></li>
+      <li><a href="brukt.html"><span class="h3">Brukt og som ny</span><span class="small muted">Testet, nullstilt og gradert.</span></a></li>
+      <li><a href="reparasjon.html"><span class="h3">Reparasjon</span><span class="small muted">Se pris og bestill time.</span></a></li>
+    </ul>
+  </div>
+</main>

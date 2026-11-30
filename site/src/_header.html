@@ -19,20 +19,23 @@
     <nav class="nav" id="meny" aria-label="Hovedmeny" data-lenis-prevent>
       <ul>
         <li><a href="mobiler.html"{{NAV_MOB}}>Mobiler</a></li>
-        <li><a href="mobiler.html">Brukt og som ny</a></li>
+        <li><a href="brukt.html"{{NAV_BRU}}>Brukt og som ny</a></li>
         <li><a href="tilbehor.html"{{NAV_TIL}}>Tilbehør</a></li>
         <li><a href="reparasjon.html"{{NAV_REP}}>Reparasjon</a></li>
         <li><a href="innbytte.html"{{NAV_INN}}>Innbytte</a></li>
-        <li><a href="index.html#butikker"{{NAV_BUT}}>Butikker</a></li>
+        <li><a href="butikker.html"{{NAV_BUT}}>Butikker</a></li>
         <li><a href="bedrift.html"{{NAV_BED}}>Bedrift</a></li>
       </ul>
     </nav>
     <div class="header-tools">
-      <form class="search" role="search" data-demo>
+      <form class="search" role="search" action="sok.html" method="get" data-search>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <label class="visually-hidden" for="sok{{ID}}">Søk etter mobil eller tilbehør</label>
-        <input id="sok{{ID}}" type="search" placeholder="Søk etter mobil">
+        <input id="sok{{ID}}" type="search" name="q" placeholder="Søk etter mobil">
       </form>
+      <a class="icon-btn search-link" href="sok.html" aria-label="Søk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </a>
       <a class="icon-btn" href="handlekurv.html" aria-label="Handlekurv, {{BASKET}} varer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
         <span class="basket-count" aria-hidden="true">{{BASKET}}</span>

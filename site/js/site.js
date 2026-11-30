@@ -304,6 +304,115 @@
     })();
   });
 
+  // ---------- Repair price list: brand buttons and model search ----------
+  document.querySelectorAll('[data-pricelist]').forEach(function (root) {
+    var rows = Array.prototype.slice.call(root.querySelectorAll('tbody tr'));
+    var input = root.querySelector('[data-pricelist-search]');
+    var none = root.querySelector('[data-pricelist-empty]');
+    var brand = '';
+    function apply() {
+      var q = input.value.trim().toLowerCase(), n = 0;
+      rows.forEach(function (r) {
+        var ok = (!brand || r.getAttribute('data-brand') === brand) && (!q || r.cells[0].textContent.toLowerCase().indexOf(q) > -1);
+        r.hidden = !ok;
+        if (ok) n++;
+      });
+      none.hidden = n > 0;
+    }
+    root.querySelectorAll('[data-brand-btn]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        brand = b.getAttribute('data-brand-btn');
+        root.querySelectorAll('[data-brand-btn]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        apply();
+      });
+    });
+    input.addEventListener('input', apply);
+  });
+
+  // ---------- Search: results from the index that build.py makes (js/sok.js) ----------
+  var views = window.MOBILISTEN_VIEWS;            // only in the one-file preview
+  function link(href) { return views && views[href] ? '#' + views[href] : href; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function search(q) {
+    var box = document.querySelector('[data-search-results]');
+    if (!box) return;
+    var count = document.querySelector('[data-search-count]');
+    document.querySelectorAll('[data-search-input]').forEach(function (i) { i.value = q; });
+    var words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) return;
+    var hits = (window.MOBILISTEN_SOK || []).filter(function (e) {
+      var hay = (e.t + ' ' + e.s).toLowerCase();
+      return words.every(function (w) { return hay.indexOf(w) > -1; });
+    });
+    // A hit in the name counts more than a hit in the description
+    hits.sort(function (a, b) {
+      var an = words.every(function (w) { return a.t.toLowerCase().indexOf(w) > -1; });
+      var bn = words.every(function (w) { return b.t.toLowerCase().indexOf(w) > -1; });
+      return (bn ? 1 : 0) - (an ? 1 : 0);
+    });
+    count.textContent = hits.length ? hits.length + (hits.length === 1 ? ' treff på «' : ' treff på «') + q + '»' : 'Ingen treff på «' + q + '». Prøv et kortere søk, for eksempel bare modellnavnet.';
+    var html = '';
+    ['Mobiler', 'Tilbehør', 'Reparasjon', 'Sider'].forEach(function (kind) {
+      var part = hits.filter(function (e) { return e.k === kind; }).slice(0, 12);
+      if (!part.length) return;
+      html += '<h2>' + kind + '</h2>';
+      part.forEach(function (e) {
+        var shot = kind === 'Mobiler' ? '<span class="shot">' + (e.i ? '<img src="' + esc(e.i) + '" alt="" loading="lazy" width="1200" height="1200">' : '') + '</span>' : '';
+        html += '<a class="result' + (shot ? '' : ' result-none') + '" href="' + esc(link(e.u)) + '">' + shot +
+          '<span><span class="result-name">' + esc(e.t) + '</span><span class="small muted">' + esc(e.s) + '</span></span>' +
+          (e.p ? '<span class="price">' + esc(e.p) + '</span>' : '<span></span>') + '</a>';
+      });
+    });
+    if (!hits.length) {
+      html = '<div class="trade"><div><strong>Fant du ikke det du lette etter?</strong><div class="small muted">Ring 22 22 76 50 eller skriv til oss, så hjelper vi deg.</div></div>' +
+        '<a class="textlink" href="' + link('kundeservice.html') + '">Kontakt kundeservice</a></div>';
+    }
+    box.innerHTML = html;
+  }
+  document.querySelectorAll('form[data-search]').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      var q = f.querySelector('input[type="search"]').value.trim();
+      if (views) {                                 // preview: no page loads, so switch view and search here
+        e.preventDefault();
+        if (location.hash !== '#sok') location.hash = '#sok';
+        search(q);
+      } else if (document.querySelector('[data-search-results]')) {
+        e.preventDefault();
+        if (history.replaceState) history.replaceState(null, '', 'sok.html?q=' + encodeURIComponent(q));
+        search(q);
+      }
+    });
+  });
+  var asked = /[?&]q=([^&]*)/.exec(location.search);
+  if (asked) search(decodeURIComponent(asked[1].replace(/\+/g, ' ')));
+
+  // ---------- Cookie consent: asked once, remembered in the browser ----------
+  var consent = null, memory = null;
+  function readConsent() { try { return localStorage.getItem('mobilisten-samtykke'); } catch (e) { return memory; } }
+  function saveConsent(v) {
+    memory = v;
+    try { localStorage.setItem('mobilisten-samtykke', v); } catch (e) { /* kept for this visit only */ }
+    document.documentElement.classList.add('cookies-set');
+    document.querySelectorAll('[data-cookie-opt]').forEach(function (i) { i.checked = v.split(',').indexOf(i.name) > -1; });
+  }
+  consent = readConsent();
+  if (consent) saveConsent(consent);
+  else document.querySelectorAll('[data-cookie]').forEach(function (el) { el.hidden = false; });
+  document.querySelectorAll('[data-cookie-set]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      saveConsent(b.getAttribute('data-cookie-set') === 'alle' ? 'statistikk,markedsforing' : 'nodvendige');
+    });
+  });
+  document.querySelectorAll('[data-cookie-form]').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var on = [];
+      f.querySelectorAll('[data-cookie-opt]:checked').forEach(function (i) { on.push(i.name); });
+      saveConsent(on.length ? on.join(',') : 'nodvendige');
+      f.querySelector('[data-done]').hidden = false;
+    });
+  });
+
   // Forms have nowhere to go in the design preview
   document.querySelectorAll('form[data-demo]').forEach(function (f) {
     f.addEventListener('submit', function (e) {

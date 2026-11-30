@@ -1,0 +1,36 @@
+<main id="innhold">
+  <nav class="crumbs" aria-label="Brødsmuler">
+    <div class="wrap"><ol><li><a href="index.html">Forside</a></li><li><a href="reparasjon.html">Reparasjon</a></li><li aria-current="page">Priser</li></ol></div>
+  </nav>
+  <div class="wrap cat-head">
+    <h1 class="h2">Priser på reparasjon</h1>
+    <p class="lede">Faste priser, med delekvaliteten oppgitt. Prisen du ser er prisen du betaler, med arbeid og mva.</p>
+    <p class="draft"><strong>Prisene kommer.</strong> Listen viser alle modellene vi reparerer. <span class="tbd" title="Butikkene fyller inn prisene i content/reparasjon-modeller.csv">Butikkene fyller inn prisene før lansering.</span></p>
+  </div>
+  <div class="wrap pricelist" data-pricelist style="padding-bottom:clamp(56px,8vw,112px)">
+    <div class="pricelist-bar">
+      <div class="chips" role="group" aria-label="Merke">
+        <button class="chip" type="button" aria-pressed="true" data-brand-btn="">Alle</button>
+        <button class="chip" type="button" aria-pressed="false" data-brand-btn="Apple">iPhone</button>
+        <button class="chip" type="button" aria-pressed="false" data-brand-btn="Samsung">Samsung</button>
+      </div>
+      <div class="field"><label class="visually-hidden" for="pl-sok{{ID}}">Søk etter modell</label><input id="pl-sok{{ID}}" type="text" placeholder="Søk etter modell, for eksempel S24" data-pricelist-search></div>
+    </div>
+    <div class="table-scroll" data-lenis-prevent-touch>
+      <table class="spec pricetable">
+        <thead>
+          <tr><th scope="col">Modell</th><th scope="col">Skjerm, original del</th><th scope="col">Skjerm, kompatibel del</th><th scope="col">Batteri</th><th scope="col">Ladeport</th><th scope="col">Bakglass</th><th scope="col">Kamera</th></tr>
+        </thead>
+        <tbody>
+            {{PRISTABELL}}
+        </tbody>
+      </table>
+    </div>
+    <p class="empty" data-pricelist-empty hidden>Fant ingen modell. <a href="kundeservice.html">Spør oss</a>, så sier vi om vi kan reparere den.</p>
+    <div class="trade" style="margin-top:40px">
+      <div><strong>Finner du ikke mobilen din?</strong><div class="small muted">Vi reparerer flere merker og modeller enn listen viser.</div></div>
+      <a class="textlink" href="reparasjon.html">Bestill reparasjon</a>
+    </div>
+    <p class="small muted" style="margin-top:20px">Original del er samme del som mobilen kom med. Kompatibel del er en rimeligere del fra en annen produsent. <a href="reparasjon-garanti.html">Les om reparasjonsgarantien</a>.</p>
+  </div>
+</main>

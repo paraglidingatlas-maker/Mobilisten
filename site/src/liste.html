@@ -1,0 +1,30 @@
+<main id="innhold">
+  <nav class="crumbs" aria-label="Brødsmuler">
+    <div class="wrap">{{CRUMBS}}</div>
+  </nav>
+  <div class="wrap cat-head">
+    <h1 class="h2">{{H1}}</h1>
+    <p class="lede">{{LEDE}}</p>
+  </div>
+  <div class="wrap cat" data-filter>
+    <aside class="filters" aria-label="Filter">
+      <details open>
+        <summary>Filter <span class="small muted" data-count aria-live="polite"></span></summary>
+        {{FILTERS}}<button class="textlink linkbtn" type="button" data-reset>Nullstill filter</button>
+      </details>
+    </aside>
+    <div>
+      <div class="cat-bar">
+        <p class="small muted" data-count2></p>
+        <div class="field sort"><label for="sorter{{ID}}" class="visually-hidden">Sorter</label>
+          <select id="sorter{{ID}}" data-sort><option value="pop">Anbefalt</option><option value="lav">Lavest pris</option><option value="hoy">Høyest pris</option></select>
+        </div>
+      </div>
+      <div class="products products-3" data-list>
+        {{TILES}}
+      </div>
+      <p class="empty" data-empty hidden>Ingen mobiler passer til filteret. <button class="textlink linkbtn" type="button" data-reset>Nullstill filter</button></p>
+      {{EXTRA}}
+    </div>
+  </div>
+</main>

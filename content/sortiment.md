@@ -284,3 +284,25 @@ The webshop's paging was found (`/pi_<page>/ps_90` after the category address), 
 - `tilbehor-alle.csv`: all 1,591 accessories, same columns.
 
 These replace the "could not be read" limits in section 1. Still missing from the webshop pages: EAN, and cleaned names with keep or drop for the rows beyond `produkter-eksempel.csv`. The rules in sections 4 and 5 can now be applied to the full list.
+
+## 11. Update, 30 November 2026: all 451 names are cleaned
+
+`produkter-rene.csv` has every phone with a clean name, brand, model, storage, colour, condition, grade, type, and keep (ja / nei / avklar) with the reason. It is made by `rens_navn.py` from `produkter-alle.csv`, using the rules in sections 4 and 5. Run it again whenever the source list changes.
+
+| keep | Phones | What it means |
+|---|---|---|
+| ja | 242 | Goes on Mobilisten |
+| nei | 150 | Dropped: copies of the same phone under an operator code (62), old stock (48), grade C (28), names that are only a code (9), not phones (3) |
+| avklar | 59 | Needs an answer from the company |
+
+What "avklar" covers:
+
+- **29 phones that only exist as operator variants** ("TN", "Telenor", product codes ending in -MOBIT): all iPhone 16, 17, 17 Pro, 18 Pro and 18 Pro Max, Pixel 11, most Pixel 11 Pro, and two Galaxy S26 Ultra variants. These are the newest models, so the answer to question 7 decides whether Mobilisten can sell them.
+- **Used phones launched 2021 or earlier** (Galaxy S21 series, iPhone 12, iPhone 13 Pro and Pro Max): check that they still get security updates.
+- **Brands that are an open question** (Realme, Honor, ZTE, Ulefone): question 9.
+- **Prices that look wrong:** Galaxy S25 Ultra 256 GB Titanium Jetblack at 28,663 kr (the other colours cost 21,891 kr), Pixel 10 128 GB at 14,075 kr, Pixel 10 Pro 128 GB at 17,317 kr.
+- **US variants** (three Pixel Fold models), the "Ambassadørtelefon" Galaxy S25+, the "Telenor FRI" Pixel 10 Pro, and Moto G77 and G87 listings with no storage or colour.
+
+Colour names: plain colours are in Norwegian, the makers' own names are kept. Names the supplier shortened ("T.Blue", "T.White") are written out as "Titanium Blue" and "Titanium White" and flagged, because the maker may call them something else.
+
+`growth/feed-utkast.csv` is a first draft of the product feed made from the 242 kept phones (`growth/lag_feed.py`). It has no EAN yet.
