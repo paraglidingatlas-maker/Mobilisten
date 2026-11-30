@@ -198,7 +198,7 @@ SWITCH = """<script>
 """
 
 p = PAGES["index.html"]
-html = HEAD.format(title="Mobilisten: forside og produktside (design)", desc=p["desc"],
+html = HEAD.format(title="Mobilisten: nettsiden (design)", desc=p["desc"],
                    css="<style>\n" + read("css/mobilisten.css") + "</style>")
 html += "".join(as_view(pg, "-" + pg["view"]) for pg in PAGES.values())
 html += "<script>\n" + read("js/lenis.min.js") + "\n</script>\n<script>\n" + MODELS_JS + "</script>\n"
