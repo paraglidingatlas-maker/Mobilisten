@@ -245,7 +245,9 @@ button, input, select { font: inherit; color: inherit; }
 .footer-brand p { margin-top: 18px; max-width: 24em; }
 .footer-base { margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; color: var(--muted); font-size: 0.8125rem; }
 .pay { display: flex; flex-wrap: wrap; gap: 8px; }
-.pay span { padding: 5px 10px; border-radius: 6px; background: var(--white); color: var(--ink); font-weight: 600; font-size: 0.75rem; }
+.pay { align-items: center; }
+.pay span { display: flex; align-items: center; height: 34px; padding: 6px 10px; border-radius: 6px; background: var(--white); }
+.pay img { display: block; height: 22px; width: auto; }
 
 /* Product page */
 .crumbs { padding: 20px 0 0; font-size: 0.875rem; color: var(--muted); }
