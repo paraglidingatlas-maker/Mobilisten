@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bytt inn mobilen – Mobilisten</title>
+<meta name="description" content="Få en verdi for den gamle mobilen og trekk den fra prisen på den nye. Lever den i en av våre tre butikker.">
+<meta name="theme-color" content="#F6F3EC">
+<script>document.documentElement.className += ' js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/mobilisten.css">
+</head>
+<body>
+<a class="visually-hidden" href="#innhold">Hopp til innhold</a>
+<div class="strip on-dark">
+  <div class="wrap">
+    <ul>
+      <li>Levering samme dag i Oslo</li>
+      <li>Hent i tre butikker</li>
+      <li><a href="klar-til-bruk.html">Hver mobil kommer klar til bruk</a></li>
+      <li><a href="kundeservice.html">Kundeservice</a></li>
+      <li><a href="tel:+4722227650">Ring 22 22 76 50</a></li>
+    </ul>
+  </div>
+</div>
+<header class="header">
+  <div class="wrap header-row">
+    <a class="logo" href="index.html" aria-label="Mobilisten, til forsiden">
+      <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="logo-word">MOBILISTEN</span>
+    </a>
+    <nav class="nav" id="meny" aria-label="Hovedmeny" data-lenis-prevent>
+      <ul>
+        <li><a href="mobiler.html">Mobiler</a></li>
+        <li><a href="mobiler.html">Brukt og som ny</a></li>
+        <li><a href="tilbehor.html">Tilbehør</a></li>
+        <li><a href="reparasjon.html">Reparasjon</a></li>
+        <li><a href="innbytte.html" aria-current="page">Innbytte</a></li>
+        <li><a href="index.html#butikker">Butikker</a></li>
+        <li><a href="bedrift.html">Bedrift</a></li>
+      </ul>
+    </nav>
+    <div class="header-tools">
+      <form class="search" role="search" data-demo>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="visually-hidden" for="sok">Søk etter mobil eller tilbehør</label>
+        <input id="sok" type="search" placeholder="Søk etter mobil">
+      </form>
+      <a class="icon-btn" href="handlekurv.html" aria-label="Handlekurv, 0 varer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="basket-count" aria-hidden="true">0</span>
+      </a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="meny" aria-label="Meny">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="innhold">
+  <nav class="crumbs" aria-label="Brødsmuler">
+    <div class="wrap"><ol><li><a href="index.html">Forside</a></li><li aria-current="page">Innbytte</li></ol></div>
+  </nav>
+  <section class="hero hero-tight">
+    <div class="wrap hero-grid hero-grid-form">
+      <div>
+        <h1 class="display">Bytt inn den gamle mobilen.</h1>
+        <p class="lede">Få en verdi for mobilen du har, og trekk den fra prisen på den nye. Vi tar imot alle merker i våre tre butikker.</p>
+      </div>
+      <form class="picker" data-trade data-demo>
+        <h2 class="h3">Hva er mobilen verdt?</h2>
+        <div class="picker-fields two" style="margin-top:18px">
+          <div class="field"><label for="ib-merke">Merke</label><select id="ib-merke" data-brand><option>Apple</option><option>Samsung</option></select></div>
+          <div class="field"><label for="ib-modell">Modell</label><select id="ib-modell" data-model></select></div>
+          <div class="field"><label for="ib-lagring">Lagring</label><select id="ib-lagring" data-storage><option>64 GB</option><option selected>128 GB</option><option>256 GB</option><option>512 GB</option><option>1 TB</option></select></div>
+          <div class="field"><label for="ib-tilstand">Tilstand</label><select id="ib-tilstand" data-cond><option>Som ny</option><option selected>Pent brukt</option><option>Godt brukt</option><option>Skadet</option></select></div>
+        </div>
+        <div class="picker-result">
+          <div>
+            <div class="small muted" data-trade-out aria-live="polite"></div>
+            <div class="price"><span class="tbd" title="Innbytteverdiene settes av selskapet">Verdi</span></div>
+            <div class="small muted">Endelig verdi settes når vi har sett mobilen.</div>
+          </div>
+          <a class="btn btn-primary" href="index.html#butikker">Finn butikk</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section band-sand">
+    <div class="wrap">
+      <div class="section-head"><h2 class="h2">Slik bytter du inn</h2></div>
+      <ol class="steps">
+        <li><h3 class="h3">Finn verdien</h3><p class="small muted">Velg modell og tilstand, så ser du hva mobilen er verdt.</p></li>
+        <li><h3 class="h3">Lever mobilen</h3><p class="small muted">Ta den med til en av butikkene, eller <span class="tbd" title="Henting hjemme er planlagt, ikke bekreftet">la oss hente den hjemme hos deg</span>.</p></li>
+        <li><h3 class="h3">Vi sjekker og sletter</h3><p class="small muted"><span class="tbd" title="Hvordan mobilen testes og slettes må bekreftes av selskapet">Vi tester mobilen mens du venter og sletter alt innhold.</span></p></li>
+        <li><h3 class="h3">Du får verdien</h3><p class="small muted">Trukket fra prisen på en ny mobil, eller <span class="tbd" title="Utbetalingsmåte må bekreftes av selskapet">utbetalt til deg</span>.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap detail-grid">
+      <div>
+        <h2 class="h2">Slik vurderer vi tilstanden</h2>
+        <ul class="grades" style="margin-top:28px">
+          <li><strong>Som ny</strong><p class="small muted"><span class="tbd" title="Graderingen for innbytte må bekreftes av selskapet">Ingen synlige merker. Alt virker.</span></p></li>
+          <li><strong>Pent brukt</strong><p class="small muted"><span class="tbd" title="Graderingen for innbytte må bekreftes av selskapet">Små bruksmerker. Skjerm og bakside er hele.</span></p></li>
+          <li><strong>Godt brukt</strong><p class="small muted"><span class="tbd" title="Graderingen for innbytte må bekreftes av selskapet">Tydelige riper eller hakk. Alt virker.</span></p></li>
+          <li><strong>Skadet</strong><p class="small muted"><span class="tbd" title="Graderingen for innbytte må bekreftes av selskapet">Knust glass eller noe som ikke virker. Vi gir deg en verdi i butikken.</span></p></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="h2">Før du leverer den</h2>
+        <ul class="checklist" style="margin-top:28px">
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5l3 3 6-7"/></svg></span><span><strong>Ta sikkerhetskopi.</strong> Bilder, kontakter og meldinger følger ikke med over av seg selv.</span></li>
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5l3 3 6-7"/></svg></span><span><strong>Logg ut av kontoen.</strong> Slå av Finn min på iPhone, og fjern Google- eller Samsung-kontoen på Android.</span></li>
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5l3 3 6-7"/></svg></span><span><strong>Ta ut SIM-kortet</strong> og minnekortet hvis du har et.</span></li>
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5l3 3 6-7"/></svg></span><span><strong>Ta med legitimasjon.</strong> <span class="tbd" title="Krav til legitimasjon må bekreftes av selskapet">Vi tar bare imot mobiler fra den som eier dem.</span></span></li>
+        </ul>
+        <p class="small muted" style="margin-top:20px"><span class="tbd" title="Tjenesten må bekreftes av selskapet">Trenger du hjelp med å flytte innholdet til den nye mobilen? Det gjør vi sammen med deg i butikken.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-ink on-dark">
+    <div class="wrap split">
+      <div>
+        <h2 class="h2">Bytt inn når du kjøper ny</h2>
+        <p class="muted">Finn den nye mobilen først. Den kommer klar til bruk, og verdien av den gamle trekkes fra i butikken.</p>
+        <a class="btn btn-light" href="mobiler.html">Se mobiler</a>
+      </div>
+      <div>
+        <h2 class="h2">Er den verdt å reparere?</h2>
+        <p class="muted">En ny skjerm eller et nytt batteri kan gi mobilen flere år. Du ser prisen før du bestiller.</p>
+        <a class="btn btn-light" href="reparasjon.html">Se reparasjon</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="index.html" aria-label="Mobilisten, til forsiden">
+          <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="logo-word">MOBILISTEN</span>
+        </a>
+        <p>Norges mobilspesialist. Salg, reparasjon og innbytte av mobiler, på nett og i tre butikker.</p>
+      </div>
+      <div>
+        <h2>Handle</h2>
+        <ul>
+          <li><a href="mobiler.html">Mobiler</a></li>
+          <li><a href="mobiler.html">Brukt og som ny</a></li>
+          <li><a href="tilbehor.html">Tilbehør</a></li>
+          <li><a href="reparasjon.html">Reparasjon</a></li>
+          <li><a href="innbytte.html">Innbytte</a></li>
+          <li><a href="klar-til-bruk.html">Klar til bruk</a></li>
+          <li><a href="bedrift.html">Bedrift</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Butikker</h2>
+        <ul>
+          <li><a href="butikk.html">Gunerius, Oslo sentrum</a></li>
+          <li><a href="butikk-strommen.html">Strømmen Storsenter</a></li>
+          <li><a href="butikk-metro.html">Metro Senter, Lørenskog</a></li>
+          <li><a href="index.html#butikker">Åpningstider</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Kundeservice</h2>
+        <ul>
+          <li><a href="levering.html">Levering</a></li>
+          <li><a href="retur.html">Angrerett og retur</a></li>
+          <li><a href="reklamasjon.html">Reklamasjon og garanti</a></li>
+          <li><a href="vilkar.html">Salgsvilkår</a></li>
+          <li><a href="personvern.html">Personvern og informasjonskapsler</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Kontakt</h2>
+        <ul>
+          <li><a href="kundeservice.html">Kontakt kundeservice</a></li>
+          <li><a href="mailto:kundeservice@mobilisten.no"><span class="tbd" title="E-postadressen opprettes når nettadressen er registrert">kundeservice@mobilisten.no</span></a></li>
+          <li><a href="tel:+4722227650">22 22 76 50</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>Mobilisten drives av Dataspesialisten AS, org.nr. 977 298 725, Bentsebrugata 11, 0476 Oslo</span>
+      <span class="pay" aria-label="Betaling og frakt"><span>Visa</span><span>Mastercard</span><span>Klarna</span><span>Posten</span><span>Bring</span></span>
+    </div>
+  </div>
+</footer>
+<script src="js/lenis.min.js"></script>
+<script src="js/modeller.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

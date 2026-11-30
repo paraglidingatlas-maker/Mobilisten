@@ -1,0 +1,52 @@
+<main id="innhold">
+  <nav class="crumbs" aria-label="Brødsmuler">
+    <div class="wrap"><ol><li><a href="index.html">Forside</a></li><li aria-current="page">Bedrift</li></ol></div>
+  </nav>
+  <section class="hero hero-tight">
+    <div class="wrap">
+      <h1 class="display">Mobiler til bedriften.</h1>
+      <p class="lede">Mobilene kommer ferdig satt opp til de ansatte. <span class="tbd" title="Fast kontaktperson må bekreftes av selskapet">Dere får én kontakt hos oss</span>, og hjelp i tre butikker når noe skjer.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#bd-skjema">Be om tilbud</a>
+        <a class="btn btn-ghost" href="tel:+4722227650">Ring 22 22 76 50</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-sand">
+    <div class="wrap">
+      <div class="section-head"><h2 class="h2">Dette får bedriften</h2></div>
+      <ul class="doors-plain">
+        <li><h3 class="h3">Ferdig satt opp</h3><p class="small muted">Ladet, oppdatert og med skjermglass montert. De ansatte kan ta mobilen i bruk med en gang.</p></li>
+        <li><h3 class="h3">Faktura og kreditt</h3><p class="small muted"><span class="tbd" title="Betalingsvilkår for bedrifter må bekreftes av selskapet">Betal med faktura. Kreditt etter avtale for bedrifter og offentlige virksomheter.</span></p></li>
+        <li><h3 class="h3">Reparasjon uten venting</h3><p class="small muted">Lever mobilen i en av butikkene. <span class="tbd" title="Lånemobil må bekreftes av selskapet">Den ansatte får lånemobil mens vi reparerer.</span></p></li>
+        <li><h3 class="h3">Innbytte av gamle mobiler</h3><p class="small muted">Vi tar imot de gamle mobilene, sletter innholdet og trekker verdien fra.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="bd-skjema">
+    <div class="wrap repair-grid">
+      <div>
+        <h2 class="h2">Be om tilbud</h2>
+        <p class="lede">Fortell oss hva dere trenger, så tar vi kontakt med et tilbud.</p>
+        <p class="small muted" style="margin-top:28px">Trenger dere PC-er, skjermer eller annet IT-utstyr? Det finner dere hos <a href="https://webshop.dataspesialisten.no/" target="_blank" rel="noopener">Dataspesialisten</a>, som er selskapet bak Mobilisten.</p>
+      </div>
+      <form class="picker" data-demo>
+        <div class="form-grid">
+          <div class="field"><label for="bd-firma">Firmanavn</label><input id="bd-firma" type="text" autocomplete="organization" required></div>
+          <div class="field"><label for="bd-org">Organisasjonsnummer</label><input id="bd-org" type="text" inputmode="numeric"></div>
+          <div class="field"><label for="bd-navn">Navn</label><input id="bd-navn" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="bd-tlf">Telefon</label><input id="bd-tlf" type="tel" autocomplete="tel" inputmode="tel"></div>
+          <div class="field"><label for="bd-epost">E-post</label><input id="bd-epost" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="bd-antall">Antall mobiler</label><select id="bd-antall"><option>1 til 5</option><option>6 til 20</option><option>21 til 50</option><option>Over 50</option></select></div>
+          <div class="field wide"><label for="bd-melding">Hva trenger dere?</label><textarea id="bd-melding" rows="4"></textarea></div>
+        </div>
+        <div class="form-end">
+          <button class="btn btn-primary" type="submit">Send forespørsel</button>
+          <p class="small done" data-done role="status" hidden>Dette er en designvisning, så ingenting er sendt.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>

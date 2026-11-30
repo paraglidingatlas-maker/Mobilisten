@@ -6,6 +6,7 @@
 <title>Mobiler – Mobilisten</title>
 <meta name="description" content="Nye og brukte mobiler uten binding. Klar til bruk og levert samme dag i Oslo.">
 <meta name="theme-color" content="#F6F3EC">
+<script>document.documentElement.className += ' js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap">
@@ -18,7 +19,8 @@
     <ul>
       <li>Levering samme dag i Oslo</li>
       <li>Hent i tre butikker</li>
-      <li>Hver mobil kommer klar til bruk</li>
+      <li><a href="klar-til-bruk.html">Hver mobil kommer klar til bruk</a></li>
+      <li><a href="kundeservice.html">Kundeservice</a></li>
       <li><a href="tel:+4722227650">Ring 22 22 76 50</a></li>
     </ul>
   </div>
@@ -29,15 +31,15 @@
       <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
       <span class="logo-word">MOBILISTEN</span>
     </a>
-    <nav class="nav" id="meny" aria-label="Hovedmeny">
+    <nav class="nav" id="meny" aria-label="Hovedmeny" data-lenis-prevent>
       <ul>
         <li><a href="mobiler.html" aria-current="page">Mobiler</a></li>
         <li><a href="mobiler.html">Brukt og som ny</a></li>
-        <li><a href="#">Tilbehør</a></li>
+        <li><a href="tilbehor.html">Tilbehør</a></li>
         <li><a href="reparasjon.html">Reparasjon</a></li>
-        <li><a href="index.html#innbytte">Innbytte</a></li>
+        <li><a href="innbytte.html">Innbytte</a></li>
         <li><a href="index.html#butikker">Butikker</a></li>
-        <li><a href="index.html#bedrift">Bedrift</a></li>
+        <li><a href="bedrift.html">Bedrift</a></li>
       </ul>
     </nav>
     <div class="header-tools">
@@ -46,7 +48,7 @@
         <label class="visually-hidden" for="sok">Søk etter mobil eller tilbehør</label>
         <input id="sok" type="search" placeholder="Søk etter mobil">
       </form>
-      <a class="icon-btn" href="#" aria-label="Handlekurv, 0 varer">
+      <a class="icon-btn" href="handlekurv.html" aria-label="Handlekurv, 0 varer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
         <span class="basket-count" aria-hidden="true">0</span>
       </a>
@@ -162,27 +164,38 @@
         <ul>
           <li><a href="mobiler.html">Mobiler</a></li>
           <li><a href="mobiler.html">Brukt og som ny</a></li>
-          <li><a href="#">Tilbehør</a></li>
+          <li><a href="tilbehor.html">Tilbehør</a></li>
           <li><a href="reparasjon.html">Reparasjon</a></li>
-          <li><a href="index.html#innbytte">Innbytte</a></li>
+          <li><a href="innbytte.html">Innbytte</a></li>
+          <li><a href="klar-til-bruk.html">Klar til bruk</a></li>
+          <li><a href="bedrift.html">Bedrift</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Butikker</h2>
+        <ul>
+          <li><a href="butikk.html">Gunerius, Oslo sentrum</a></li>
+          <li><a href="butikk-strommen.html">Strømmen Storsenter</a></li>
+          <li><a href="butikk-metro.html">Metro Senter, Lørenskog</a></li>
+          <li><a href="index.html#butikker">Åpningstider</a></li>
         </ul>
       </div>
       <div>
         <h2>Kundeservice</h2>
         <ul>
-          <li><a href="#">Levering</a></li>
-          <li><a href="#">Angrerett og retur</a></li>
-          <li><a href="#">Reklamasjon</a></li>
-          <li><a href="#">Salgsvilkår</a></li>
-          <li><a href="#">Personvern og informasjonskapsler</a></li>
+          <li><a href="levering.html">Levering</a></li>
+          <li><a href="retur.html">Angrerett og retur</a></li>
+          <li><a href="reklamasjon.html">Reklamasjon og garanti</a></li>
+          <li><a href="vilkar.html">Salgsvilkår</a></li>
+          <li><a href="personvern.html">Personvern og informasjonskapsler</a></li>
         </ul>
       </div>
       <div>
         <h2>Kontakt</h2>
         <ul>
+          <li><a href="kundeservice.html">Kontakt kundeservice</a></li>
+          <li><a href="mailto:kundeservice@mobilisten.no"><span class="tbd" title="E-postadressen opprettes når nettadressen er registrert">kundeservice@mobilisten.no</span></a></li>
           <li><a href="tel:+4722227650">22 22 76 50</a></li>
-          <li><a href="index.html#butikker">Butikker og åpningstider</a></li>
-          <li><a href="index.html#bedrift">Bedrift</a></li>
         </ul>
       </div>
     </div>
@@ -192,6 +205,8 @@
     </div>
   </div>
 </footer>
+<script src="js/lenis.min.js"></script>
+<script src="js/modeller.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>

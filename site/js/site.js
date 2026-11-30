@@ -1,12 +1,58 @@
-// Mobilisten: small page behaviours. No dependencies.
+// Mobilisten: page behaviours. Only dependency: Lenis (js/lenis.min.js) for smooth scrolling.
 (function () {
+  // ---------- Smooth scrolling ----------
+  // With "reduce motion" switched on there is no Lenis, no reveals and no pinning.
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var lenis = null;
+  if (!reduce && window.Lenis) {
+    try {
+      lenis = new window.Lenis({ lerp: 0.085, smoothWheel: true });
+      (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+    } catch (e) { lenis = null; }
+  }
+  function headerOffset() {
+    var h = 0;
+    document.querySelectorAll('.header').forEach(function (el) { h = Math.max(h, el.offsetHeight); });
+    return -((h || 70) + 12);
+  }
+  // Glide to an element (or to the top). Menu and anchor links take 1.6 s.
+  function glide(el, instant) {
+    var top = el ? Math.max(0, el.getBoundingClientRect().top + window.scrollY + headerOffset()) : 0;
+    if (lenis) {
+      lenis.resize();
+      lenis.scrollTo(top, { duration: 1.6, immediate: !!instant, force: true });
+    } else {
+      window.scrollTo({ top: top, behavior: reduce || instant ? 'auto' : 'smooth' });
+    }
+  }
+  // Used by the one-file preview when it switches page
+  window.mobilistenTop = function (el, smooth) { glide(el || null, !(el && smooth)); };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (!a || a.hasAttribute('data-jump')) return;
+    var href = a.getAttribute('href');
+    var i = href.indexOf('#');
+    if (i > 0 && a.pathname !== location.pathname) return;
+    var t = document.getElementById(href.slice(i + 1));
+    if (!t || !t.getClientRects().length) return;
+    e.preventDefault();
+    glide(t);
+    if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
+    t.focus({ preventScroll: true });
+  });
+
   // Mobile menu
   document.querySelectorAll('[data-menu-btn]').forEach(function (btn) {
     var nav = btn.closest('.header').querySelector('.nav');
-    btn.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
+    function setMenu(open) {
+      nav.classList.toggle('open', open);
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
+      if (lenis) { if (open) lenis.stop(); else lenis.start(); }
+    }
+    btn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); btn.focus(); } });
   });
 
   // Choice chips (colour, storage, condition, gallery thumbs): one pressed per group
@@ -22,24 +68,27 @@
     });
   });
 
-  // Repair picker. Models here are examples; the full list comes from content/reparasjon-modeller.csv.
-  var models = {
+  // Repair and trade-in pickers. The full list is in js/modeller.js, made by build.py
+  // from content/reparasjon-modeller.csv. The short list is only a fallback.
+  var models = window.MOBILISTEN_MODELLER || {
     Apple: ['iPhone 14 Pro Max', 'iPhone 14 Pro', 'iPhone 12 mini'],
     Samsung: ['Galaxy S23 Ultra', 'Galaxy S22 Ultra']
   };
+  function fillSelect(select, list, first) {
+    select.innerHTML = '';
+    (list || []).forEach(function (m) {
+      var o = document.createElement('option');
+      o.textContent = m;
+      if (m === first) o.selected = true;
+      select.appendChild(o);
+    });
+  }
   document.querySelectorAll('[data-picker]').forEach(function (picker) {
     var brand = picker.querySelector('[data-brand]');
     var model = picker.querySelector('[data-model]');
     var fault = picker.querySelector('[data-fault]');
     var out = picker.querySelector('[data-picker-out]');
-    function fillModels() {
-      model.innerHTML = '';
-      (models[brand.value] || []).forEach(function (m) {
-        var o = document.createElement('option');
-        o.textContent = m;
-        model.appendChild(o);
-      });
-    }
+    function fillModels() { fillSelect(model, models[brand.value], 'iPhone 14 Pro Max'); }
     function show() {
       out.textContent = fault.value + ' på ' + model.value;
       picker.dispatchEvent(new CustomEvent('picked', { bubbles: true }));
@@ -48,6 +97,21 @@
     model.addEventListener('change', show);
     fault.addEventListener('change', show);
     fillModels();
+    show();
+  });
+
+  // Trade-in picker
+  document.querySelectorAll('[data-trade]').forEach(function (form) {
+    var brand = form.querySelector('[data-brand]');
+    var model = form.querySelector('[data-model]');
+    var out = form.querySelector('[data-trade-out]');
+    function show() {
+      out.textContent = model.value + ', ' + form.querySelector('[data-storage]').value + ', ' +
+        form.querySelector('[data-cond]').value.toLowerCase();
+    }
+    brand.addEventListener('change', function () { fillSelect(model, models[brand.value]); show(); });
+    form.addEventListener('change', show);
+    fillSelect(model, models[brand.value], 'iPhone 14 Pro Max');
     show();
   });
 
@@ -69,12 +133,14 @@
             var p = +t.getAttribute('data-pris');
             return picked[k].some(function (r) { var a = r.split('-'); return p >= +a[0] && p < +a[1]; });
           }
-          return picked[k].indexOf(t.getAttribute('data-' + k)) > -1;
+          var have = (t.getAttribute('data-' + k) || '').split('|');
+          return picked[k].some(function (v) { return have.indexOf(v) > -1; });
         });
         t.hidden = !ok;
         if (ok) n++;
       });
-      var text = n + (n === 1 ? ' mobil' : ' mobiler');
+      var noun = (root.getAttribute('data-noun') || 'mobil,mobiler').split(',');
+      var text = n + ' ' + (n === 1 ? noun[0] : noun[1]);
       root.querySelectorAll('[data-count], [data-count2]').forEach(function (el) { el.textContent = text; });
       empty.hidden = n > 0;
     }
@@ -127,12 +193,125 @@
     sum();
   });
 
+  // ---------- Reveal on scroll: once per element, IntersectionObserver only ----------
+  if (!reduce && 'IntersectionObserver' in window) {
+    var mark = function (sel, cls) {
+      document.querySelectorAll(sel).forEach(function (el) {
+        if (!el.closest('.summary, .filters, .header, .footer')) el.classList.add(cls);
+      });
+    };
+    mark('main h1, main .h2', 'rv-line');
+    mark('main .lede, .hero-actions, .ready, .doors li, .tile, .steps > li, .shop, .split > div, main .picker, ' +
+      '.doors-plain > li, .hours, .store-facts, .map, .grades > li, .checklist > li, .faq details, .help-links > li, ' +
+      '.lines > li, .book-steps > li, .buy, .spec, .draft, .prose > h2, .prose > p:not(.lede):not(.draft), .prose > ol, .trade', 'rv');
+    mark('.tile .shot, .gallery > .shot, .lines .shot', 'rv-img');
+    // Neighbours that come into view together are staggered by 0.08 s
+    var stagger = function (els) {
+      var seen = [];
+      els.forEach(function (el) {
+        var p = el.parentNode, n = 0;
+        seen.forEach(function (s) { if (s === p) n++; });
+        seen.push(p);
+        el.style.setProperty('--d', Math.min(n, 5) * 0.08 + 's');
+        el.classList.add('in');
+      });
+    };
+    var io = new IntersectionObserver(function (entries) {
+      var hits = [];
+      entries.forEach(function (en) { if (en.isIntersecting) { hits.push(en.target); io.unobserve(en.target); } });
+      stagger(hits);
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.rv, .rv-img').forEach(function (el) { if (!el.closest('[data-gal-track]')) io.observe(el); });
+    // The gallery row reveals as one group, so phones that slide in later are already there
+    var gio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        gio.unobserve(en.target);
+        stagger(Array.prototype.slice.call(en.target.children));
+        en.target.querySelectorAll('.rv-img').forEach(function (el, i) {
+          el.style.setProperty('--d', Math.min(i, 5) * 0.08 + 's');
+          el.classList.add('in');
+        });
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('[data-gal-track]').forEach(function (el) { gio.observe(el); });
+    // A clipped heading has no visible area, so watch its parent instead
+    var lio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        lio.unobserve(en.target);
+        Array.prototype.forEach.call(en.target.children, function (c) { if (c.classList.contains('rv-line')) c.classList.add('in'); });
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.rv-line').forEach(function (h) { lio.observe(h.parentNode); });
+  }
+
+  // ---------- Front page gallery ----------
+  // Wide screen with mouse or trackpad: the section sticks and scrolling moves the row sideways.
+  // Touch screens, small screens and "reduce motion": a normal swipe row with scroll-snap.
+  document.querySelectorAll('[data-gal]').forEach(function (gal) {
+    var track = gal.querySelector('[data-gal-track]');
+    var tiles = Array.prototype.slice.call(track.children);
+    var count = gal.querySelector('[data-gal-count]');
+    var bar = gal.querySelector('[data-gal-bar]');
+    var pinned = false, travel = 0, lastY = -1, lastW = -1;
+    function index(p) {
+      var i = Math.min(tiles.length - 1, Math.round(p * (tiles.length - 1)));
+      if (count) count.textContent = ('0' + (i + 1)).slice(-2);
+      if (bar) bar.style.transform = 'scaleX(' + (1 / tiles.length + (1 - 1 / tiles.length) * p) + ')';
+    }
+    function mode() {
+      var want = !reduce && fine && window.innerWidth >= 768 && window.innerHeight >= 560 && gal.getClientRects().length > 0;
+      track.style.transform = '';
+      gal.classList.toggle('pinned', want);
+      if (want) {
+        var last = tiles[tiles.length - 1];
+        var pad = parseFloat(getComputedStyle(track).paddingRight) || 0;
+        travel = Math.max(0, last.getBoundingClientRect().right + pad - track.getBoundingClientRect().left - track.clientWidth);
+        if (travel < 40) { want = false; gal.classList.remove('pinned'); }
+      }
+      pinned = want;
+      if (pinned) gal.style.setProperty('--gh', (window.innerHeight + travel) + 'px');
+      else { gal.style.removeProperty('--gh'); var m = track.scrollWidth - track.clientWidth; index(m > 0 ? track.scrollLeft / m : 0); }
+      lastY = -1;
+    }
+    function span() { return Math.max(1, gal.offsetHeight - window.innerHeight); }
+    track.addEventListener('scroll', function () {
+      if (pinned) return;
+      var m = track.scrollWidth - track.clientWidth;
+      index(m > 0 ? track.scrollLeft / m : 0);
+    }, { passive: true });
+    // Keyboard: bring a focused phone into view while the row is pinned
+    track.addEventListener('focusin', function (e) {
+      var tile = e.target.closest('.tile');
+      if (!pinned || !tile) return;
+      var p = tiles.indexOf(tile) / (tiles.length - 1);
+      var top = gal.getBoundingClientRect().top + window.scrollY + p * span();
+      if (lenis) lenis.scrollTo(top, { duration: 0.8, force: true }); else window.scrollTo(0, top);
+    });
+    mode();
+    window.addEventListener('resize', mode);
+    window.addEventListener('load', mode);
+    (function loop() {
+      var y = window.scrollY;
+      if (pinned && (y !== lastY || window.innerWidth !== lastW)) {
+        lastY = y; lastW = window.innerWidth;
+        var p = Math.min(1, Math.max(0, -gal.getBoundingClientRect().top / span()));
+        track.style.transform = 'translate3d(' + (-p * travel) + 'px,0,0)';
+        index(p);
+      }
+      requestAnimationFrame(loop);
+    })();
+  });
+
   // Forms have nowhere to go in the design preview
   document.querySelectorAll('form[data-demo]').forEach(function (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var go = f.getAttribute('data-go');
-      if (go) location.href = go;
+      if (go) { location.href = go; return; }
+      var done = f.querySelector('[data-done]');
+      if (done) done.hidden = false;
     });
   });
 })();

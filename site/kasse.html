@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kasse – Mobilisten</title>
+<meta name="description" content="Fullfør bestillingen hos Mobilisten.">
+<meta name="theme-color" content="#F6F3EC">
+<script>document.documentElement.className += ' js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/mobilisten.css">
+</head>
+<body>
+<a class="visually-hidden" href="#innhold">Hopp til innhold</a>
+<div class="strip on-dark">
+  <div class="wrap">
+    <ul>
+      <li>Levering samme dag i Oslo</li>
+      <li>Hent i tre butikker</li>
+      <li><a href="klar-til-bruk.html">Hver mobil kommer klar til bruk</a></li>
+      <li><a href="kundeservice.html">Kundeservice</a></li>
+      <li><a href="tel:+4722227650">Ring 22 22 76 50</a></li>
+    </ul>
+  </div>
+</div>
+<header class="header">
+  <div class="wrap header-row">
+    <a class="logo" href="index.html" aria-label="Mobilisten, til forsiden">
+      <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="logo-word">MOBILISTEN</span>
+    </a>
+    <nav class="nav" id="meny" aria-label="Hovedmeny" data-lenis-prevent>
+      <ul>
+        <li><a href="mobiler.html">Mobiler</a></li>
+        <li><a href="mobiler.html">Brukt og som ny</a></li>
+        <li><a href="tilbehor.html">Tilbehør</a></li>
+        <li><a href="reparasjon.html">Reparasjon</a></li>
+        <li><a href="innbytte.html">Innbytte</a></li>
+        <li><a href="index.html#butikker">Butikker</a></li>
+        <li><a href="bedrift.html">Bedrift</a></li>
+      </ul>
+    </nav>
+    <div class="header-tools">
+      <form class="search" role="search" data-demo>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="visually-hidden" for="sok">Søk etter mobil eller tilbehør</label>
+        <input id="sok" type="search" placeholder="Søk etter mobil">
+      </form>
+      <a class="icon-btn" href="handlekurv.html" aria-label="Handlekurv, 2 varer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="basket-count" aria-hidden="true">2</span>
+      </a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="meny" aria-label="Meny">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="innhold">
+  <nav class="crumbs" aria-label="Brødsmuler">
+    <div class="wrap"><ol><li><a href="index.html">Forside</a></li><li><a href="handlekurv.html">Handlekurv</a></li><li aria-current="page">Kasse</li></ol></div>
+  </nav>
+  <div class="wrap cat-head">
+    <h1 class="h2">Kasse</h1>
+  </div>
+  <form class="wrap book" data-demo>
+    <ol class="book-steps">
+      <li>
+        <h2 class="h3">Hvem er du?</h2>
+        <div class="form-grid">
+          <div class="field"><label for="ka-navn">Navn</label><input id="ka-navn" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="ka-tlf">Mobilnummer</label><input id="ka-tlf" type="tel" autocomplete="tel" inputmode="tel" required></div>
+          <div class="field wide"><label for="ka-epost">E-post</label><input id="ka-epost" type="email" autocomplete="email" required></div>
+          <div class="field wide"><label for="ka-adresse">Adresse</label><input id="ka-adresse" type="text" autocomplete="street-address"></div>
+          <div class="field"><label for="ka-postnr">Postnummer</label><input id="ka-postnr" type="text" autocomplete="postal-code" inputmode="numeric"></div>
+          <div class="field"><label for="ka-sted">Sted</label><input id="ka-sted" type="text" autocomplete="address-level2"></div>
+        </div>
+      </li>
+      <li>
+        <h2 class="h3">Hvordan vil du ha den?</h2>
+        <div class="radios" role="radiogroup" aria-label="Levering">
+          <label class="radio"><input type="radio" name="levering" value="bud"><span><strong>Levert i dag i Oslo</strong><span class="small muted">Bestill før <span class="tbd" title="Bestillingsfrist avhenger av budavtale">fristen</span>, så kommer den på døra i kveld.</span></span><span class="price"><span class="tbd" title="Pris avhenger av budavtale">Pris</span></span></label>
+          <label class="radio"><input type="radio" name="levering" value="butikk" checked><span><strong>Hent i butikk</strong><span class="small muted">Klar til henting når du får melding.</span></span><span class="price">0,-</span></label>
+          <label class="radio"><input type="radio" name="levering" value="post"><span><strong>Posten eller Bring</strong><span class="small muted">Hele Norge, til hentested eller hjem.</span></span><span class="price"><span class="tbd" title="Fraktpris avhenger av avtale">Pris</span></span></label>
+        </div>
+        <div class="field" style="max-width:360px;margin-top:16px"><label for="ka-butikk">Hent i</label><select id="ka-butikk"><option>Gunerius, Oslo sentrum</option><option>Strømmen Storsenter</option><option>Metro Senter, Lørenskog</option></select></div>
+      </li>
+      <li>
+        <h2 class="h3">Hvordan vil du betale?</h2>
+        <div class="radios" role="radiogroup" aria-label="Betaling">
+          <label class="radio"><input type="radio" name="betaling" value="vipps" checked><span><strong><span class="tbd" title="Vipps-avtale må bekreftes av selskapet">Vipps</span></strong><span class="small muted">Betal med mobilen.</span></span></label>
+          <label class="radio"><input type="radio" name="betaling" value="klarna"><span><strong>Klarna</strong><span class="small muted">Betal senere eller del opp.</span></span></label>
+          <label class="radio"><input type="radio" name="betaling" value="kort"><span><strong>Kort</strong><span class="small muted">Visa eller Mastercard.</span></span></label>
+        </div>
+      </li>
+    </ol>
+    <aside class="summary" aria-label="Din bestilling">
+      <h2 class="h3">Din bestilling</h2>
+      <ul class="mini-lines">
+        <li><span>Apple iPhone 14 Pro Max<span class="small muted">128 GB, svart, som ny</span></span><span class="price">10 500,-</span></li>
+        <li><span>dbramante1928 Oslo deksel<span class="small muted">Til iPhone 14 Pro Max</span></span><span class="price">176,-</span></li>
+      </ul>
+      <dl>
+        <dt>Klar til bruk</dt><dd>Inkludert</dd>
+        <dt>Levering</dt><dd>Hent i butikk, 0,-</dd>
+      </dl>
+      <div class="summary-price"><span>Å betale</span><span class="price">10 676,-</span></div>
+      <p class="small muted" style="margin:-10px 0 18px">Herav mva. 2 135,20</p>
+      <label class="check small" style="margin-bottom:14px"><input type="checkbox" required> <span>Jeg godtar <a href="vilkar.html">salgsvilkårene</a></span></label>
+      <button class="btn btn-primary btn-block" type="submit">Betal 10 676,-</button>
+      <p class="small" data-done role="status" hidden>Dette er en designvisning, så ingenting er bestilt.</p>
+      <p class="small muted" style="margin-top:14px">14 dagers angrerett. <a href="retur.html">Les mer</a>.</p>
+    </aside>
+  </form>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="index.html" aria-label="Mobilisten, til forsiden">
+          <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="logo-word">MOBILISTEN</span>
+        </a>
+        <p>Norges mobilspesialist. Salg, reparasjon og innbytte av mobiler, på nett og i tre butikker.</p>
+      </div>
+      <div>
+        <h2>Handle</h2>
+        <ul>
+          <li><a href="mobiler.html">Mobiler</a></li>
+          <li><a href="mobiler.html">Brukt og som ny</a></li>
+          <li><a href="tilbehor.html">Tilbehør</a></li>
+          <li><a href="reparasjon.html">Reparasjon</a></li>
+          <li><a href="innbytte.html">Innbytte</a></li>
+          <li><a href="klar-til-bruk.html">Klar til bruk</a></li>
+          <li><a href="bedrift.html">Bedrift</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Butikker</h2>
+        <ul>
+          <li><a href="butikk.html">Gunerius, Oslo sentrum</a></li>
+          <li><a href="butikk-strommen.html">Strømmen Storsenter</a></li>
+          <li><a href="butikk-metro.html">Metro Senter, Lørenskog</a></li>
+          <li><a href="index.html#butikker">Åpningstider</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Kundeservice</h2>
+        <ul>
+          <li><a href="levering.html">Levering</a></li>
+          <li><a href="retur.html">Angrerett og retur</a></li>
+          <li><a href="reklamasjon.html">Reklamasjon og garanti</a></li>
+          <li><a href="vilkar.html">Salgsvilkår</a></li>
+          <li><a href="personvern.html">Personvern og informasjonskapsler</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Kontakt</h2>
+        <ul>
+          <li><a href="kundeservice.html">Kontakt kundeservice</a></li>
+          <li><a href="mailto:kundeservice@mobilisten.no"><span class="tbd" title="E-postadressen opprettes når nettadressen er registrert">kundeservice@mobilisten.no</span></a></li>
+          <li><a href="tel:+4722227650">22 22 76 50</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>Mobilisten drives av Dataspesialisten AS, org.nr. 977 298 725, Bentsebrugata 11, 0476 Oslo</span>
+      <span class="pay" aria-label="Betaling og frakt"><span>Visa</span><span>Mastercard</span><span>Klarna</span><span>Posten</span><span>Bring</span></span>
+    </div>
+  </div>
+</footer>
+<script src="js/lenis.min.js"></script>
+<script src="js/modeller.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

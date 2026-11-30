@@ -4,7 +4,8 @@
     <ul>
       <li>Levering samme dag i Oslo</li>
       <li>Hent i tre butikker</li>
-      <li>Hver mobil kommer klar til bruk</li>
+      <li><a href="klar-til-bruk.html">Hver mobil kommer klar til bruk</a></li>
+      <li><a href="kundeservice.html">Kundeservice</a></li>
       <li><a href="tel:+4722227650">Ring 22 22 76 50</a></li>
     </ul>
   </div>
@@ -15,15 +16,15 @@
       <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
       <span class="logo-word">MOBILISTEN</span>
     </a>
-    <nav class="nav" id="meny" aria-label="Hovedmeny">
+    <nav class="nav" id="meny" aria-label="Hovedmeny" data-lenis-prevent>
       <ul>
-        <li><a href="mobiler.html"{{NAV_MOBILER}}>Mobiler</a></li>
+        <li><a href="mobiler.html"{{NAV_MOB}}>Mobiler</a></li>
         <li><a href="mobiler.html">Brukt og som ny</a></li>
-        <li><a href="#">Tilbehør</a></li>
+        <li><a href="tilbehor.html"{{NAV_TIL}}>Tilbehør</a></li>
         <li><a href="reparasjon.html"{{NAV_REP}}>Reparasjon</a></li>
-        <li><a href="index.html#innbytte">Innbytte</a></li>
+        <li><a href="innbytte.html"{{NAV_INN}}>Innbytte</a></li>
         <li><a href="index.html#butikker"{{NAV_BUT}}>Butikker</a></li>
-        <li><a href="index.html#bedrift">Bedrift</a></li>
+        <li><a href="bedrift.html"{{NAV_BED}}>Bedrift</a></li>
       </ul>
     </nav>
     <div class="header-tools">
@@ -32,7 +33,7 @@
         <label class="visually-hidden" for="sok{{ID}}">Søk etter mobil eller tilbehør</label>
         <input id="sok{{ID}}" type="search" placeholder="Søk etter mobil">
       </form>
-      <a class="icon-btn" href="#" aria-label="Handlekurv, {{BASKET}} varer">
+      <a class="icon-btn" href="handlekurv.html" aria-label="Handlekurv, {{BASKET}} varer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
         <span class="basket-count" aria-hidden="true">{{BASKET}}</span>
       </a>

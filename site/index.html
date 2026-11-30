@@ -6,6 +6,7 @@
 <title>Mobilisten – Norges mobilspesialist</title>
 <meta name="description" content="Mobiler som kommer klar til bruk: ladet, oppdatert og med skjermglass montert. Levering samme dag i Oslo. Salg, reparasjon og innbytte.">
 <meta name="theme-color" content="#F6F3EC">
+<script>document.documentElement.className += ' js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap">
@@ -18,7 +19,8 @@
     <ul>
       <li>Levering samme dag i Oslo</li>
       <li>Hent i tre butikker</li>
-      <li>Hver mobil kommer klar til bruk</li>
+      <li><a href="klar-til-bruk.html">Hver mobil kommer klar til bruk</a></li>
+      <li><a href="kundeservice.html">Kundeservice</a></li>
       <li><a href="tel:+4722227650">Ring 22 22 76 50</a></li>
     </ul>
   </div>
@@ -29,15 +31,15 @@
       <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
       <span class="logo-word">MOBILISTEN</span>
     </a>
-    <nav class="nav" id="meny" aria-label="Hovedmeny">
+    <nav class="nav" id="meny" aria-label="Hovedmeny" data-lenis-prevent>
       <ul>
         <li><a href="mobiler.html">Mobiler</a></li>
         <li><a href="mobiler.html">Brukt og som ny</a></li>
-        <li><a href="#">Tilbehør</a></li>
+        <li><a href="tilbehor.html">Tilbehør</a></li>
         <li><a href="reparasjon.html">Reparasjon</a></li>
-        <li><a href="index.html#innbytte">Innbytte</a></li>
+        <li><a href="innbytte.html">Innbytte</a></li>
         <li><a href="index.html#butikker">Butikker</a></li>
-        <li><a href="index.html#bedrift">Bedrift</a></li>
+        <li><a href="bedrift.html">Bedrift</a></li>
       </ul>
     </nav>
     <div class="header-tools">
@@ -46,7 +48,7 @@
         <label class="visually-hidden" for="sok">Søk etter mobil eller tilbehør</label>
         <input id="sok" type="search" placeholder="Søk etter mobil">
       </form>
-      <a class="icon-btn" href="#" aria-label="Handlekurv, 0 varer">
+      <a class="icon-btn" href="handlekurv.html" aria-label="Handlekurv, 0 varer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
         <span class="basket-count" aria-hidden="true">0</span>
       </a>
@@ -87,33 +89,55 @@
         <li><a href="mobiler.html"><span class="h3">Kjøp ny mobil</span><p class="small muted">Apple, Samsung og flere. Uten binding.</p></a></li>
         <li><a href="mobiler.html"><span class="h3">Brukt og som ny</span><p class="small muted">Testet, gradert og med garanti.</p></a></li>
         <li><a href="reparasjon.html"><span class="h3">Reparer mobilen</span><p class="small muted">Fast pris. Bestill time eller stikk innom.</p></a></li>
-        <li><a href="#innbytte"><span class="h3">Bytt inn den gamle</span><p class="small muted">Få en verdi og trekk den fra prisen.</p></a></li>
+        <li><a href="innbytte.html"><span class="h3">Bytt inn den gamle</span><p class="small muted">Få en verdi og trekk den fra prisen.</p></a></li>
       </ul>
     </div>
   </nav>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="h2">På lager nå</h2>
-        <a class="textlink" href="mobiler.html">Se alle mobiler</a>
+  <section class="gal" data-gal aria-labelledby="gal-h">
+    <div class="gal-in">
+      <div class="wrap gal-head">
+        <div>
+          <h2 class="h2" id="gal-h">På lager nå</h2>
+          <a class="textlink" href="mobiler.html">Se alle mobiler</a>
+        </div>
+        <div class="gal-meta" aria-hidden="true">
+          <span class="gal-count"><b data-gal-count>01</b> / 08</span>
+          <span class="gal-bar"><i data-gal-bar></i></span>
+        </div>
       </div>
-      <div class="products">
+      <div class="gal-track" data-gal-track tabindex="0" role="group" aria-label="Mobiler på lager">
         <a class="tile" href="produkt.html">
           <div class="shot"><img src="img/iphone-14-pro-max-svart.jpg" alt="Apple iPhone 14 Pro Max, svart" width="1200" height="1200" loading="lazy"></div>
           <div class="tags"><span class="tag tag-cobalt">Som ny</span><span class="tag tag-ok">På lager</span></div><div class="tile-name">Apple iPhone 14 Pro Max</div><div class="tile-meta small muted">128 GB, svart</div><div class="price">10 500,-</div>
         </a>
         <a class="tile" href="produkt.html">
-          <div class="shot"><img src="img/iphone-15-svart.jpg" alt="Apple iPhone 15, svart" width="1200" height="1200" loading="lazy"></div>
-          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Apple iPhone 15</div><div class="tile-meta small muted">128 GB, svart</div><div class="price">9 375,-</div>
+          <div class="shot"><img src="img/iphone-17-svart.jpg" alt="Apple iPhone 17, svart" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Apple iPhone 17</div><div class="tile-meta small muted">256 GB, svart</div><div class="price">14 482,-</div>
         </a>
         <a class="tile" href="produkt.html">
           <div class="shot"><img src="img/galaxy-s23-ultra-svart.jpg" alt="Samsung Galaxy S23 Ultra, svart" width="1200" height="1200" loading="lazy"></div>
           <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Samsung Galaxy S23 Ultra</div><div class="tile-meta small muted">256 GB, svart</div><div class="price">10 999,-</div>
         </a>
         <a class="tile" href="produkt.html">
-          <div class="shot"><img src="img/iphone-12-mini-svart.jpg" alt="Apple iPhone 12 mini, svart" width="1200" height="1200" loading="lazy"></div>
-          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Apple iPhone 12 mini</div><div class="tile-meta small muted">128 GB, svart</div><div class="price">5 000,-</div>
+          <div class="shot"><img src="img/iphone-16-svart.jpg" alt="Apple iPhone 16, svart" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Apple iPhone 16</div><div class="tile-meta small muted">128 GB, svart</div><div class="price">12 762,-</div>
+        </a>
+        <a class="tile" href="produkt.html">
+          <div class="shot"><img src="img/galaxy-s25-marinebla.jpg" alt="Samsung Galaxy S25, marineblå" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Samsung Galaxy S25</div><div class="tile-meta small muted">128 GB, marineblå</div><div class="price">11 890,-</div>
+        </a>
+        <a class="tile" href="produkt.html">
+          <div class="shot"><img src="img/pixel-11-pro-xl-obsidian.jpg" alt="Google Pixel 11 Pro XL, obsidian" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Google Pixel 11 Pro XL</div><div class="tile-meta small muted">256 GB, obsidian</div><div class="price">13 716,-</div>
+        </a>
+        <a class="tile" href="produkt.html">
+          <div class="shot"><img src="img/galaxy-s26-fe-grafitt.jpg" alt="Samsung Galaxy S26 FE, grafitt" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Samsung Galaxy S26 FE</div><div class="tile-meta small muted">128 GB, grafitt</div><div class="price">10 129,-</div>
+        </a>
+        <a class="tile" href="produkt.html">
+          <div class="shot"><img src="img/iphone-15-svart.jpg" alt="Apple iPhone 15, svart" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Apple iPhone 15</div><div class="tile-meta small muted">128 GB, svart</div><div class="price">9 375,-</div>
         </a>
       </div>
     </div>
@@ -156,6 +180,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 class="h2">Slik blir mobilen klar til bruk</h2>
+        <a class="textlink" href="klar-til-bruk.html">Les om Klar til bruk</a>
       </div>
       <ol class="steps">
         <li><h3 class="h3">Vi lader den</h3><p class="small muted">Du slår den på og bruker den med en gang.</p></li>
@@ -191,7 +216,7 @@
             <dt>Lørdag</dt><dd>10 til 19</dd>
             <dt>Telefon</dt><dd><a href="tel:+4798811999">988 11 999</a></dd>
           </dl>
-          <a class="textlink" href="#">Vis butikken</a>
+          <a class="textlink" href="butikk-strommen.html">Vis butikken</a>
         </article>
         <article class="shop">
           <h3 class="h3">Metro Senter, Lørenskog</h3>
@@ -201,7 +226,7 @@
             <dt>Lørdag</dt><dd>10 til 19</dd>
             <dt>Telefon</dt><dd><a href="tel:+4745494901">454 94 901</a></dd>
           </dl>
-          <a class="textlink" href="#">Vis butikken</a>
+          <a class="textlink" href="butikk-metro.html">Vis butikken</a>
         </article>
       </div>
     </div>
@@ -209,15 +234,15 @@
 
   <section class="section band-ink on-dark">
     <div class="wrap split">
-      <div id="innbytte">
+      <div>
         <h2 class="h2">Bytt inn den gamle mobilen</h2>
         <p class="muted">Få en verdi på nett, og trekk den fra prisen på den nye. Lever den i butikk, eller <span class="tbd" title="Henting hjemme er planlagt, ikke bekreftet">la oss hente den hjemme hos deg</span>.</p>
-        <a class="btn btn-light" href="#">Sjekk verdien</a>
+        <a class="btn btn-light" href="innbytte.html">Sjekk verdien</a>
       </div>
-      <div id="bedrift">
+      <div>
         <h2 class="h2">Mobiler til bedriften</h2>
         <p class="muted">Faktura og kreditt for bedrifter og offentlige virksomheter, og mobiler som kommer ferdig satt opp til de ansatte.</p>
-        <a class="btn btn-light" href="#">Kontakt bedriftssalg</a>
+        <a class="btn btn-light" href="bedrift.html">Kontakt bedriftssalg</a>
       </div>
     </div>
   </section>
@@ -237,27 +262,38 @@
         <ul>
           <li><a href="mobiler.html">Mobiler</a></li>
           <li><a href="mobiler.html">Brukt og som ny</a></li>
-          <li><a href="#">Tilbehør</a></li>
+          <li><a href="tilbehor.html">Tilbehør</a></li>
           <li><a href="reparasjon.html">Reparasjon</a></li>
-          <li><a href="index.html#innbytte">Innbytte</a></li>
+          <li><a href="innbytte.html">Innbytte</a></li>
+          <li><a href="klar-til-bruk.html">Klar til bruk</a></li>
+          <li><a href="bedrift.html">Bedrift</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Butikker</h2>
+        <ul>
+          <li><a href="butikk.html">Gunerius, Oslo sentrum</a></li>
+          <li><a href="butikk-strommen.html">Strømmen Storsenter</a></li>
+          <li><a href="butikk-metro.html">Metro Senter, Lørenskog</a></li>
+          <li><a href="index.html#butikker">Åpningstider</a></li>
         </ul>
       </div>
       <div>
         <h2>Kundeservice</h2>
         <ul>
-          <li><a href="#">Levering</a></li>
-          <li><a href="#">Angrerett og retur</a></li>
-          <li><a href="#">Reklamasjon</a></li>
-          <li><a href="#">Salgsvilkår</a></li>
-          <li><a href="#">Personvern og informasjonskapsler</a></li>
+          <li><a href="levering.html">Levering</a></li>
+          <li><a href="retur.html">Angrerett og retur</a></li>
+          <li><a href="reklamasjon.html">Reklamasjon og garanti</a></li>
+          <li><a href="vilkar.html">Salgsvilkår</a></li>
+          <li><a href="personvern.html">Personvern og informasjonskapsler</a></li>
         </ul>
       </div>
       <div>
         <h2>Kontakt</h2>
         <ul>
+          <li><a href="kundeservice.html">Kontakt kundeservice</a></li>
+          <li><a href="mailto:kundeservice@mobilisten.no"><span class="tbd" title="E-postadressen opprettes når nettadressen er registrert">kundeservice@mobilisten.no</span></a></li>
           <li><a href="tel:+4722227650">22 22 76 50</a></li>
-          <li><a href="index.html#butikker">Butikker og åpningstider</a></li>
-          <li><a href="index.html#bedrift">Bedrift</a></li>
         </ul>
       </div>
     </div>
@@ -267,6 +303,8 @@
     </div>
   </div>
 </footer>
+<script src="js/lenis.min.js"></script>
+<script src="js/modeller.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>

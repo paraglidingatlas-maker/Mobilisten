@@ -1,0 +1,40 @@
+<main id="innhold">
+  <nav class="crumbs" aria-label="Brødsmuler">
+    <div class="wrap"><ol><li><a href="index.html">Forside</a></li><li aria-current="page">Kundeservice</li></ol></div>
+  </nav>
+  <div class="wrap ks">
+    {{KSNAV}}
+    <div>
+      <h1 class="h2">Kundeservice</h1>
+      <p class="lede" style="margin-top:12px">Spør oss om en bestilling, en reparasjon eller hvilken mobil som passer deg.</p>
+      <dl class="store-facts">
+        <div><dt>Telefon</dt><dd><a href="tel:+4722227650">22 22 76 50</a></dd></div>
+        <div><dt>E-post</dt><dd><a href="mailto:kundeservice@mobilisten.no"><span class="tbd" title="E-postadressen opprettes når nettadressen er registrert">kundeservice@mobilisten.no</span></a></dd></div>
+        <div><dt>Åpent</dt><dd><span class="tbd" title="Åpningstid for kundeservice må bekreftes av selskapet">Hverdager 09 til 17</span></dd></div>
+      </dl>
+      <ul class="help-links">
+        <li><a href="levering.html"><span class="h3">Levering</span><span class="small muted">Samme dag i Oslo, henting i butikk eller posten.</span></a></li>
+        <li><a href="retur.html"><span class="h3">Angrerett og retur</span><span class="small muted">14 dager når du handler på nett.</span></a></li>
+        <li><a href="reklamasjon.html"><span class="h3">Reklamasjon og garanti</span><span class="small muted">Hvis noe er feil med varen.</span></a></li>
+        <li><a href="reparasjon.html"><span class="h3">Reparasjon</span><span class="small muted">Se pris og bestill time.</span></a></li>
+        <li><a href="vilkar.html"><span class="h3">Salgsvilkår</span><span class="small muted">Vilkårene for kjøp i nettbutikken.</span></a></li>
+        <li><a href="personvern.html"><span class="h3">Personvern</span><span class="small muted">Opplysninger og informasjonskapsler.</span></a></li>
+      </ul>
+      <form class="picker ks-form" data-demo>
+        <h2 class="h3">Skriv til oss</h2>
+        <div class="form-grid" style="margin-top:18px">
+          <div class="field"><label for="ks-navn">Navn</label><input id="ks-navn" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="ks-epost">E-post</label><input id="ks-epost" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="ks-tema">Hva gjelder det?</label><select id="ks-tema"><option>En bestilling</option><option>En reparasjon</option><option>Angrerett eller retur</option><option>Reklamasjon</option><option>Noe annet</option></select></div>
+          <div class="field"><label for="ks-ordre">Ordrenummer (hvis du har)</label><input id="ks-ordre" type="text"></div>
+          <div class="field wide"><label for="ks-melding">Melding</label><textarea id="ks-melding" rows="5" required></textarea></div>
+        </div>
+        <div class="form-end">
+          <button class="btn btn-primary" type="submit">Send melding</button>
+          <p class="small done" data-done role="status" hidden>Dette er en designvisning, så ingenting er sendt.</p>
+        </div>
+      </form>
+      <p class="small muted" style="margin-top:24px">Mobilisten drives av Dataspesialisten AS, org.nr. 977 298 725, Bentsebrugata 11, 0476 Oslo. Du kan også komme innom en av <a href="index.html#butikker">våre tre butikker</a>.</p>
+    </div>
+  </div>
+</main>

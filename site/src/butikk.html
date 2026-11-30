@@ -1,26 +1,26 @@
 <main id="innhold">
   <nav class="crumbs" aria-label="Brødsmuler">
-    <div class="wrap"><ol><li><a href="index.html">Forside</a></li><li><a href="index.html#butikker">Butikker</a></li><li aria-current="page">Gunerius</li></ol></div>
+    <div class="wrap"><ol><li><a href="index.html">Forside</a></li><li><a href="index.html#butikker">Butikker</a></li><li aria-current="page">{{SHORT}}</li></ol></div>
   </nav>
   <div class="wrap store">
     <div>
-      <h1 class="display store-title">Gunerius, Oslo sentrum</h1>
-      <p class="lede" style="margin-top:20px">Kjøp, hent, reparer og bytt inn mobilen midt i Oslo. Du finner oss i Gunerius Shoppingsenter i Storgata.</p>
+      <h1 class="display store-title">{{NAME}}</h1>
+      <p class="lede" style="margin-top:20px">{{LEDE}}</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="reparasjon.html">Bestill reparasjon her</a>
-        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Storgata+32%2C+0184+Oslo">Vis vei</a>
+        <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query={{MAPQ}}">Vis vei</a>
       </div>
       <dl class="store-facts">
-        <div><dt>Adresse</dt><dd>Storgata 32, 0184 Oslo</dd></div>
-        <div><dt>Telefon</dt><dd><a href="tel:+4791327911">913 27 911</a></dd></div>
+        <div><dt>Adresse</dt><dd>{{ADDR}}</dd></div>
+        <div><dt>Telefon</dt><dd><a href="tel:{{TELRAW}}">{{TEL}}</a></dd></div>
       </dl>
     </div>
     <div class="hours on-cobalt">
       <h2 class="h3">Åpningstider</h2>
       <table>
         <tbody>
-          <tr><th scope="row">Mandag til fredag</th><td>09 til 20</td></tr>
-          <tr><th scope="row">Lørdag</th><td>10 til 18</td></tr>
+          <tr><th scope="row">Mandag til fredag</th><td>{{WEEK}}</td></tr>
+          <tr><th scope="row">Lørdag</th><td>{{SAT}}</td></tr>
           <tr><th scope="row">Søndag</th><td>Stengt</td></tr>
         </tbody>
       </table>
@@ -32,18 +32,17 @@
       <ul class="doors-plain">
         <li><h3 class="h3">Salg og henting</h3><p class="small muted">Bestill på nett og hent mobilen klar til bruk, eller kjøp den over disk.</p></li>
         <li><h3 class="h3">Reparasjon</h3><p class="small muted">Skjermbytte, batteribytte og feilretting på alle merker. Med eller uten time.</p></li>
-        <li><h3 class="h3">Innbytte</h3><p class="small muted">Ta med den gamle mobilen og få verdien trukket fra den nye.</p></li>
+        <li><h3 class="h3">Innbytte</h3><p class="small muted">Ta med den gamle mobilen og få verdien trukket fra den nye. <a href="innbytte.html">Slik virker innbytte</a>.</p></li>
         <li><h3 class="h3">Tilbehør</h3><p class="small muted">Deksler, skjermglass, ladere og lyd. Vi monterer skjermglasset for deg.</p></li>
       </ul>
     </div>
   </section>
   <section class="section">
     <div class="wrap">
-      <div class="map" role="img" aria-label="Kart over Storgata 32, Oslo"><span>Kart: Storgata 32, Oslo</span></div>
+      <div class="map" role="img" aria-label="Kart over {{MAPTEXT}}"><span>Kart: {{MAPTEXT}}</span></div>
       <div class="section-head" style="margin-top:56px"><h2 class="h2">Andre butikker</h2></div>
       <div class="shops shops-2">
-        <article class="shop"><h3 class="h3">Strømmen Storsenter</h3><p class="small muted" style="margin-top:8px">Støperiveien 5, 2010 Strømmen. Hverdager 10 til 21, lørdag 10 til 19.</p><a class="textlink" href="#">Vis butikken</a></article>
-        <article class="shop"><h3 class="h3">Metro Senter, Lørenskog</h3><p class="small muted" style="margin-top:8px">Bibliotekgata 30, 1473 Lørenskog. Hverdager 10 til 21, lørdag 10 til 19.</p><a class="textlink" href="#">Vis butikken</a></article>
+        {{OTHERS}}
       </div>
     </div>
   </section>

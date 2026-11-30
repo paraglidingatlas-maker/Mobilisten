@@ -1,0 +1,57 @@
+<main id="innhold">
+  <nav class="crumbs" aria-label="Brødsmuler">
+    <div class="wrap"><ol><li><a href="index.html">Forside</a></li><li><a href="handlekurv.html">Handlekurv</a></li><li aria-current="page">Kasse</li></ol></div>
+  </nav>
+  <div class="wrap cat-head">
+    <h1 class="h2">Kasse</h1>
+  </div>
+  <form class="wrap book" data-demo>
+    <ol class="book-steps">
+      <li>
+        <h2 class="h3">Hvem er du?</h2>
+        <div class="form-grid">
+          <div class="field"><label for="ka-navn">Navn</label><input id="ka-navn" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="ka-tlf">Mobilnummer</label><input id="ka-tlf" type="tel" autocomplete="tel" inputmode="tel" required></div>
+          <div class="field wide"><label for="ka-epost">E-post</label><input id="ka-epost" type="email" autocomplete="email" required></div>
+          <div class="field wide"><label for="ka-adresse">Adresse</label><input id="ka-adresse" type="text" autocomplete="street-address"></div>
+          <div class="field"><label for="ka-postnr">Postnummer</label><input id="ka-postnr" type="text" autocomplete="postal-code" inputmode="numeric"></div>
+          <div class="field"><label for="ka-sted">Sted</label><input id="ka-sted" type="text" autocomplete="address-level2"></div>
+        </div>
+      </li>
+      <li>
+        <h2 class="h3">Hvordan vil du ha den?</h2>
+        <div class="radios" role="radiogroup" aria-label="Levering">
+          <label class="radio"><input type="radio" name="levering" value="bud"><span><strong>Levert i dag i Oslo</strong><span class="small muted">Bestill før <span class="tbd" title="Bestillingsfrist avhenger av budavtale">fristen</span>, så kommer den på døra i kveld.</span></span><span class="price"><span class="tbd" title="Pris avhenger av budavtale">Pris</span></span></label>
+          <label class="radio"><input type="radio" name="levering" value="butikk" checked><span><strong>Hent i butikk</strong><span class="small muted">Klar til henting når du får melding.</span></span><span class="price">0,-</span></label>
+          <label class="radio"><input type="radio" name="levering" value="post"><span><strong>Posten eller Bring</strong><span class="small muted">Hele Norge, til hentested eller hjem.</span></span><span class="price"><span class="tbd" title="Fraktpris avhenger av avtale">Pris</span></span></label>
+        </div>
+        <div class="field" style="max-width:360px;margin-top:16px"><label for="ka-butikk">Hent i</label><select id="ka-butikk"><option>Gunerius, Oslo sentrum</option><option>Strømmen Storsenter</option><option>Metro Senter, Lørenskog</option></select></div>
+      </li>
+      <li>
+        <h2 class="h3">Hvordan vil du betale?</h2>
+        <div class="radios" role="radiogroup" aria-label="Betaling">
+          <label class="radio"><input type="radio" name="betaling" value="vipps" checked><span><strong><span class="tbd" title="Vipps-avtale må bekreftes av selskapet">Vipps</span></strong><span class="small muted">Betal med mobilen.</span></span></label>
+          <label class="radio"><input type="radio" name="betaling" value="klarna"><span><strong>Klarna</strong><span class="small muted">Betal senere eller del opp.</span></span></label>
+          <label class="radio"><input type="radio" name="betaling" value="kort"><span><strong>Kort</strong><span class="small muted">Visa eller Mastercard.</span></span></label>
+        </div>
+      </li>
+    </ol>
+    <aside class="summary" aria-label="Din bestilling">
+      <h2 class="h3">Din bestilling</h2>
+      <ul class="mini-lines">
+        <li><span>Apple iPhone 14 Pro Max<span class="small muted">128 GB, svart, som ny</span></span><span class="price">10 500,-</span></li>
+        <li><span>dbramante1928 Oslo deksel<span class="small muted">Til iPhone 14 Pro Max</span></span><span class="price">176,-</span></li>
+      </ul>
+      <dl>
+        <dt>Klar til bruk</dt><dd>Inkludert</dd>
+        <dt>Levering</dt><dd>Hent i butikk, 0,-</dd>
+      </dl>
+      <div class="summary-price"><span>Å betale</span><span class="price">10 676,-</span></div>
+      <p class="small muted" style="margin:-10px 0 18px">Herav mva. 2 135,20</p>
+      <label class="check small" style="margin-bottom:14px"><input type="checkbox" required> <span>Jeg godtar <a href="vilkar.html">salgsvilkårene</a></span></label>
+      <button class="btn btn-primary btn-block" type="submit">Betal 10 676,-</button>
+      <p class="small" data-done role="status" hidden>Dette er en designvisning, så ingenting er bestilt.</p>
+      <p class="small muted" style="margin-top:14px">14 dagers angrerett. <a href="retur.html">Les mer</a>.</p>
+    </aside>
+  </form>
+</main>
