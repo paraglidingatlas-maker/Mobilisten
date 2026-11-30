@@ -280,7 +280,7 @@ The list on mobil-experten.no (Tjenester) could be read in full. It is in `repar
 
 The webshop's paging was found (`/pi_<page>/ps_90` after the category address), so every page could be read.
 
-- `produkter-alle.csv`: all 452 phones, with original name, product code, price inc. VAT, stock, product address and photo address.
+- `produkter-alle.csv`: 451 of the 452 phones (one has no price shown), with original name, product code, price inc. VAT, stock, product address and photo address.
 - `tilbehor-alle.csv`: all 1,591 accessories, same columns.
 
 These replace the "could not be read" limits in section 1. Still missing from the webshop pages: EAN, and cleaned names with keep or drop for the rows beyond `produkter-eksempel.csv`. The rules in sections 4 and 5 can now be applied to the full list.
