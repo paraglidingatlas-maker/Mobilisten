@@ -4,7 +4,7 @@ Design for mobilisten.no, by Agent 2 (Byggeren). Phase 1: page templates, for ap
 
 - `index.html`: front page
 - `mobiler.html`: category page with filters and sorting
-- `produkt.html`: product page (example: Apple iPhone 14 Pro)
+- `produkt.html`: product page (example: Apple iPhone 14 Pro Max)
 - `reparasjon.html`: repair booking in five steps
 - `butikk.html`: shop page (example: Gunerius)
 - `preview.html`: all pages in one file, for viewing anywhere
@@ -15,9 +15,9 @@ Design for mobilisten.no, by Agent 2 (Byggeren). Phase 1: page templates, for ap
 ## What is real and what is not
 
 - Shop addresses, hours, phone numbers, company details: real, from the current sites.
-- Product names, prices and stock: examples taken from webshop.dataspesialisten.no on 30 Nov 2026.
+- Product names, prices, stock and photos: real, taken from webshop.dataspesialisten.no on 30 Nov 2026.
 - Anything with a dotted underline is not confirmed yet: repair prices, part quality, warranty on used phones, grading texts, delivery prices and cut-off time, home collection for trade-in.
-- Grey phone shapes are photo slots. Put an `<img>` inside a `.shot` box and the grey shape disappears. Photos go in `site/img/`.
+- Photos are in `site/img/` (see the README there). A grey phone shape is an empty photo slot: put an `<img>` inside the `.shot` box and it disappears.
 
 ## Design rules
 

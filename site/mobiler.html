@@ -71,11 +71,11 @@
         <fieldset><legend>Merke</legend>
           <label class="check"><input type="checkbox" name="merke" value="Apple"> Apple</label>
           <label class="check"><input type="checkbox" name="merke" value="Samsung"> Samsung</label>
+          <label class="check"><input type="checkbox" name="merke" value="Google"> Google</label>
         </fieldset>
         <fieldset><legend>Tilstand</legend>
           <label class="check"><input type="checkbox" name="tilstand" value="Ny"> Ny</label>
           <label class="check"><input type="checkbox" name="tilstand" value="Som ny"> Som ny</label>
-          <label class="check"><input type="checkbox" name="tilstand" value="Pent brukt"> Pent brukt</label>
         </fieldset>
         <fieldset><legend>Pris</legend>
           <label class="check"><input type="checkbox" name="pris" value="0-6000"> Under 6 000,-</label>
@@ -88,7 +88,8 @@
         </fieldset>
         <fieldset><legend>Farge</legend>
           <label class="check"><input type="checkbox" name="farge" value="Svart"> Svart</label>
-          <label class="check"><input type="checkbox" name="farge" value="Hvit"> Hvit</label>
+          <label class="check"><input type="checkbox" name="farge" value="Blå"> Blå</label>
+          <label class="check"><input type="checkbox" name="farge" value="Grå"> Grå</label>
         </fieldset>
         <button class="textlink linkbtn" type="button" data-reset>Nullstill filter</button>
       </details>
@@ -102,29 +103,44 @@
       </div>
       <div class="products products-3" data-list>
         <a class="tile" href="produkt.html" data-merke="Apple" data-tilstand="Som ny" data-pris="10500" data-lagring="128" data-farge="Svart">
-          <div class="shot"><span class="shot-note">Produktbilde</span></div>
-          <div class="tags"><span class="tag tag-cobalt">Som ny</span><span class="tag tag-ok">På lager</span></div>
-          <div class="tile-name">Apple iPhone 14 Pro Max</div><div class="tile-meta small muted">128 GB, svart</div><div class="price">10 500,-</div>
+          <div class="shot"><img src="img/iphone-14-pro-max-svart.jpg" alt="Apple iPhone 14 Pro Max, svart" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-cobalt">Som ny</span><span class="tag tag-ok">På lager</span></div><div class="tile-name">Apple iPhone 14 Pro Max</div><div class="tile-meta small muted">128 GB, svart</div><div class="price">10 500,-</div>
         </a>
-        <a class="tile" href="produkt.html" data-merke="Apple" data-tilstand="Som ny" data-pris="9500" data-lagring="128" data-farge="Svart">
-          <div class="shot"><span class="shot-note">Produktbilde</span></div>
-          <div class="tags"><span class="tag tag-cobalt">Som ny</span><span class="tag tag-ok">På lager</span></div>
-          <div class="tile-name">Apple iPhone 14 Pro</div><div class="tile-meta small muted">128 GB, svart</div><div class="price">9 500,-</div>
+        <a class="tile" href="produkt.html" data-merke="Apple" data-tilstand="Ny" data-pris="14482" data-lagring="256" data-farge="Svart">
+          <div class="shot"><img src="img/iphone-17-svart.jpg" alt="Apple iPhone 17, svart" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Apple iPhone 17</div><div class="tile-meta small muted">256 GB, svart</div><div class="price">14 482,-</div>
         </a>
         <a class="tile" href="produkt.html" data-merke="Samsung" data-tilstand="Ny" data-pris="10999" data-lagring="256" data-farge="Svart">
-          <div class="shot"><span class="shot-note">Produktbilde</span></div>
-          <div class="tags"><span class="tag tag-ok">På lager</span></div>
-          <div class="tile-name">Samsung Galaxy S23 Ultra</div><div class="tile-meta small muted">256 GB, svart</div><div class="price">10 999,-</div>
+          <div class="shot"><img src="img/galaxy-s23-ultra-svart.jpg" alt="Samsung Galaxy S23 Ultra, svart" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Samsung Galaxy S23 Ultra</div><div class="tile-meta small muted">256 GB, svart</div><div class="price">10 999,-</div>
         </a>
-        <a class="tile" href="produkt.html" data-merke="Samsung" data-tilstand="Som ny" data-pris="9500" data-lagring="128" data-farge="Svart">
-          <div class="shot"><span class="shot-note">Produktbilde</span></div>
-          <div class="tags"><span class="tag tag-cobalt">Som ny</span><span class="tag tag-ok">På lager</span></div>
-          <div class="tile-name">Samsung Galaxy S22 Ultra</div><div class="tile-meta small muted">128 GB, svart</div><div class="price">9 500,-</div>
+        <a class="tile" href="produkt.html" data-merke="Apple" data-tilstand="Ny" data-pris="12762" data-lagring="128" data-farge="Svart">
+          <div class="shot"><img src="img/iphone-16-svart.jpg" alt="Apple iPhone 16, svart" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Apple iPhone 16</div><div class="tile-meta small muted">128 GB, svart</div><div class="price">12 762,-</div>
         </a>
-        <a class="tile" href="produkt.html" data-merke="Apple" data-tilstand="Pent brukt" data-pris="5000" data-lagring="128" data-farge="Hvit">
-          <div class="shot"><span class="shot-note">Produktbilde</span></div>
-          <div class="tags"><span class="tag">Pent brukt</span><span class="tag tag-ok">På lager</span></div>
-          <div class="tile-name">Apple iPhone 12 mini</div><div class="tile-meta small muted">128 GB, hvit</div><div class="price">5 000,-</div>
+        <a class="tile" href="produkt.html" data-merke="Samsung" data-tilstand="Ny" data-pris="11890" data-lagring="128" data-farge="Blå">
+          <div class="shot"><img src="img/galaxy-s25-marinebla.jpg" alt="Samsung Galaxy S25, marineblå" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Samsung Galaxy S25</div><div class="tile-meta small muted">128 GB, marineblå</div><div class="price">11 890,-</div>
+        </a>
+        <a class="tile" href="produkt.html" data-merke="Google" data-tilstand="Ny" data-pris="13716" data-lagring="256" data-farge="Svart">
+          <div class="shot"><img src="img/pixel-11-pro-xl-obsidian.jpg" alt="Google Pixel 11 Pro XL, obsidian" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Google Pixel 11 Pro XL</div><div class="tile-meta small muted">256 GB, obsidian</div><div class="price">13 716,-</div>
+        </a>
+        <a class="tile" href="produkt.html" data-merke="Samsung" data-tilstand="Ny" data-pris="10129" data-lagring="128" data-farge="Grå">
+          <div class="shot"><img src="img/galaxy-s26-fe-grafitt.jpg" alt="Samsung Galaxy S26 FE, grafitt" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Samsung Galaxy S26 FE</div><div class="tile-meta small muted">128 GB, grafitt</div><div class="price">10 129,-</div>
+        </a>
+        <a class="tile" href="produkt.html" data-merke="Apple" data-tilstand="Ny" data-pris="9375" data-lagring="128" data-farge="Svart">
+          <div class="shot"><img src="img/iphone-15-svart.jpg" alt="Apple iPhone 15, svart" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Apple iPhone 15</div><div class="tile-meta small muted">128 GB, svart</div><div class="price">9 375,-</div>
+        </a>
+        <a class="tile" href="produkt.html" data-merke="Samsung" data-tilstand="Ny" data-pris="9500" data-lagring="128" data-farge="Svart">
+          <div class="shot"><img src="img/galaxy-s22-ultra-svart.jpg" alt="Samsung Galaxy S22 Ultra, svart" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Samsung Galaxy S22 Ultra</div><div class="tile-meta small muted">128 GB, svart</div><div class="price">9 500,-</div>
+        </a>
+        <a class="tile" href="produkt.html" data-merke="Apple" data-tilstand="Ny" data-pris="5000" data-lagring="128" data-farge="Svart">
+          <div class="shot"><img src="img/iphone-12-mini-svart.jpg" alt="Apple iPhone 12 mini, svart" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Apple iPhone 12 mini</div><div class="tile-meta small muted">128 GB, svart</div><div class="price">5 000,-</div>
         </a>
       </div>
       <p class="empty" data-empty hidden>Ingen mobiler passer til filteret. <button class="textlink linkbtn" type="button" data-reset>Nullstill filter</button></p>

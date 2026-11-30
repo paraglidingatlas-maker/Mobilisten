@@ -275,3 +275,12 @@ The list on mobil-experten.no (Tjenester) could be read in full. It is in `repar
 10. Should Mobilisten sell smart watches and earbuds, or phones and phone accessories only?
 11. Which Honor phones are behind the part numbers 5109CMDQ, 5109CMDP, 5109CJCV, 5109BYRB, 5109CCPN and 5109CEUC?
 12. What is product 8759 ("DORO devolo Mesh Wifi 2")?
+
+## 10. Update, 30 November 2026: the full lists are now read
+
+The webshop's paging was found (`/pi_<page>/ps_90` after the category address), so every page could be read.
+
+- `produkter-alle.csv`: all 452 phones, with original name, product code, price inc. VAT, stock, product address and photo address.
+- `tilbehor-alle.csv`: all 1,591 accessories, same columns.
+
+These replace the "could not be read" limits in section 1. Still missing from the webshop pages: EAN, and cleaned names with keep or drop for the rows beyond `produkter-eksempel.csv`. The rules in sections 4 and 5 can now be applied to the full list.

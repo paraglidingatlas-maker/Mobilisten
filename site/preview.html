@@ -442,6 +442,11 @@ button, input, select { font: inherit; color: inherit; }
   .radio .price { grid-column: 2; }
   .sort select { min-width: 0; }
 }
+
+/* ---------- Product photos ---------- */
+.shot:has(img) { background: var(--white); overflow: hidden; }
+.thumbs button { position: relative; overflow: hidden; }
+.thumbs button img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 10%; }
 </style>
 </head>
 <body>
@@ -534,32 +539,20 @@ button, input, select { font: inherit; color: inherit; }
       </div>
       <div class="products">
         <a class="tile" href="#produkt">
-          <div class="shot"><span class="shot-note">Produktbilde</span></div>
-          <div class="tags"><span class="tag tag-cobalt">Som ny</span><span class="tag tag-ok">På lager</span></div>
-          <div class="tile-name">Apple iPhone 14 Pro Max</div>
-          <div class="tile-meta small muted">128 GB, svart</div>
-          <div class="price">10 500,-</div>
+          <div class="shot"><img src="img/iphone-14-pro-max-svart.jpg" alt="Apple iPhone 14 Pro Max, svart" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-cobalt">Som ny</span><span class="tag tag-ok">På lager</span></div><div class="tile-name">Apple iPhone 14 Pro Max</div><div class="tile-meta small muted">128 GB, svart</div><div class="price">10 500,-</div>
         </a>
         <a class="tile" href="#produkt">
-          <div class="shot"><span class="shot-note">Produktbilde</span></div>
-          <div class="tags"><span class="tag tag-ok">På lager</span></div>
-          <div class="tile-name">Apple iPhone 14 Pro</div>
-          <div class="tile-meta small muted">128 GB, svart</div>
-          <div class="price">9 500,-</div>
+          <div class="shot"><img src="img/iphone-15-svart.jpg" alt="Apple iPhone 15, svart" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Apple iPhone 15</div><div class="tile-meta small muted">128 GB, svart</div><div class="price">9 375,-</div>
         </a>
         <a class="tile" href="#produkt">
-          <div class="shot"><span class="shot-note">Produktbilde</span></div>
-          <div class="tags"><span class="tag tag-ok">På lager</span></div>
-          <div class="tile-name">Samsung Galaxy S23 Ultra</div>
-          <div class="tile-meta small muted">256 GB, svart</div>
-          <div class="price">10 999,-</div>
+          <div class="shot"><img src="img/galaxy-s23-ultra-svart.jpg" alt="Samsung Galaxy S23 Ultra, svart" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Samsung Galaxy S23 Ultra</div><div class="tile-meta small muted">256 GB, svart</div><div class="price">10 999,-</div>
         </a>
         <a class="tile" href="#produkt">
-          <div class="shot"><span class="shot-note">Produktbilde</span></div>
-          <div class="tags"><span class="tag tag-ok">På lager</span></div>
-          <div class="tile-name">Apple iPhone 12 mini</div>
-          <div class="tile-meta small muted">128 GB, hvit</div>
-          <div class="price">5 000,-</div>
+          <div class="shot"><img src="img/iphone-12-mini-svart.jpg" alt="Apple iPhone 12 mini, svart" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Apple iPhone 12 mini</div><div class="tile-meta small muted">128 GB, svart</div><div class="price">5 000,-</div>
         </a>
       </div>
     </div>
@@ -774,11 +767,11 @@ button, input, select { font: inherit; color: inherit; }
         <fieldset><legend>Merke</legend>
           <label class="check"><input type="checkbox" name="merke" value="Apple"> Apple</label>
           <label class="check"><input type="checkbox" name="merke" value="Samsung"> Samsung</label>
+          <label class="check"><input type="checkbox" name="merke" value="Google"> Google</label>
         </fieldset>
         <fieldset><legend>Tilstand</legend>
           <label class="check"><input type="checkbox" name="tilstand" value="Ny"> Ny</label>
           <label class="check"><input type="checkbox" name="tilstand" value="Som ny"> Som ny</label>
-          <label class="check"><input type="checkbox" name="tilstand" value="Pent brukt"> Pent brukt</label>
         </fieldset>
         <fieldset><legend>Pris</legend>
           <label class="check"><input type="checkbox" name="pris" value="0-6000"> Under 6 000,-</label>
@@ -791,7 +784,8 @@ button, input, select { font: inherit; color: inherit; }
         </fieldset>
         <fieldset><legend>Farge</legend>
           <label class="check"><input type="checkbox" name="farge" value="Svart"> Svart</label>
-          <label class="check"><input type="checkbox" name="farge" value="Hvit"> Hvit</label>
+          <label class="check"><input type="checkbox" name="farge" value="Blå"> Blå</label>
+          <label class="check"><input type="checkbox" name="farge" value="Grå"> Grå</label>
         </fieldset>
         <button class="textlink linkbtn" type="button" data-reset>Nullstill filter</button>
       </details>
@@ -805,29 +799,44 @@ button, input, select { font: inherit; color: inherit; }
       </div>
       <div class="products products-3" data-list>
         <a class="tile" href="#produkt" data-merke="Apple" data-tilstand="Som ny" data-pris="10500" data-lagring="128" data-farge="Svart">
-          <div class="shot"><span class="shot-note">Produktbilde</span></div>
-          <div class="tags"><span class="tag tag-cobalt">Som ny</span><span class="tag tag-ok">På lager</span></div>
-          <div class="tile-name">Apple iPhone 14 Pro Max</div><div class="tile-meta small muted">128 GB, svart</div><div class="price">10 500,-</div>
+          <div class="shot"><img src="img/iphone-14-pro-max-svart.jpg" alt="Apple iPhone 14 Pro Max, svart" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-cobalt">Som ny</span><span class="tag tag-ok">På lager</span></div><div class="tile-name">Apple iPhone 14 Pro Max</div><div class="tile-meta small muted">128 GB, svart</div><div class="price">10 500,-</div>
         </a>
-        <a class="tile" href="#produkt" data-merke="Apple" data-tilstand="Som ny" data-pris="9500" data-lagring="128" data-farge="Svart">
-          <div class="shot"><span class="shot-note">Produktbilde</span></div>
-          <div class="tags"><span class="tag tag-cobalt">Som ny</span><span class="tag tag-ok">På lager</span></div>
-          <div class="tile-name">Apple iPhone 14 Pro</div><div class="tile-meta small muted">128 GB, svart</div><div class="price">9 500,-</div>
+        <a class="tile" href="#produkt" data-merke="Apple" data-tilstand="Ny" data-pris="14482" data-lagring="256" data-farge="Svart">
+          <div class="shot"><img src="img/iphone-17-svart.jpg" alt="Apple iPhone 17, svart" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Apple iPhone 17</div><div class="tile-meta small muted">256 GB, svart</div><div class="price">14 482,-</div>
         </a>
         <a class="tile" href="#produkt" data-merke="Samsung" data-tilstand="Ny" data-pris="10999" data-lagring="256" data-farge="Svart">
-          <div class="shot"><span class="shot-note">Produktbilde</span></div>
-          <div class="tags"><span class="tag tag-ok">På lager</span></div>
-          <div class="tile-name">Samsung Galaxy S23 Ultra</div><div class="tile-meta small muted">256 GB, svart</div><div class="price">10 999,-</div>
+          <div class="shot"><img src="img/galaxy-s23-ultra-svart.jpg" alt="Samsung Galaxy S23 Ultra, svart" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Samsung Galaxy S23 Ultra</div><div class="tile-meta small muted">256 GB, svart</div><div class="price">10 999,-</div>
         </a>
-        <a class="tile" href="#produkt" data-merke="Samsung" data-tilstand="Som ny" data-pris="9500" data-lagring="128" data-farge="Svart">
-          <div class="shot"><span class="shot-note">Produktbilde</span></div>
-          <div class="tags"><span class="tag tag-cobalt">Som ny</span><span class="tag tag-ok">På lager</span></div>
-          <div class="tile-name">Samsung Galaxy S22 Ultra</div><div class="tile-meta small muted">128 GB, svart</div><div class="price">9 500,-</div>
+        <a class="tile" href="#produkt" data-merke="Apple" data-tilstand="Ny" data-pris="12762" data-lagring="128" data-farge="Svart">
+          <div class="shot"><img src="img/iphone-16-svart.jpg" alt="Apple iPhone 16, svart" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Apple iPhone 16</div><div class="tile-meta small muted">128 GB, svart</div><div class="price">12 762,-</div>
         </a>
-        <a class="tile" href="#produkt" data-merke="Apple" data-tilstand="Pent brukt" data-pris="5000" data-lagring="128" data-farge="Hvit">
-          <div class="shot"><span class="shot-note">Produktbilde</span></div>
-          <div class="tags"><span class="tag">Pent brukt</span><span class="tag tag-ok">På lager</span></div>
-          <div class="tile-name">Apple iPhone 12 mini</div><div class="tile-meta small muted">128 GB, hvit</div><div class="price">5 000,-</div>
+        <a class="tile" href="#produkt" data-merke="Samsung" data-tilstand="Ny" data-pris="11890" data-lagring="128" data-farge="Blå">
+          <div class="shot"><img src="img/galaxy-s25-marinebla.jpg" alt="Samsung Galaxy S25, marineblå" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Samsung Galaxy S25</div><div class="tile-meta small muted">128 GB, marineblå</div><div class="price">11 890,-</div>
+        </a>
+        <a class="tile" href="#produkt" data-merke="Google" data-tilstand="Ny" data-pris="13716" data-lagring="256" data-farge="Svart">
+          <div class="shot"><img src="img/pixel-11-pro-xl-obsidian.jpg" alt="Google Pixel 11 Pro XL, obsidian" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Google Pixel 11 Pro XL</div><div class="tile-meta small muted">256 GB, obsidian</div><div class="price">13 716,-</div>
+        </a>
+        <a class="tile" href="#produkt" data-merke="Samsung" data-tilstand="Ny" data-pris="10129" data-lagring="128" data-farge="Grå">
+          <div class="shot"><img src="img/galaxy-s26-fe-grafitt.jpg" alt="Samsung Galaxy S26 FE, grafitt" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Samsung Galaxy S26 FE</div><div class="tile-meta small muted">128 GB, grafitt</div><div class="price">10 129,-</div>
+        </a>
+        <a class="tile" href="#produkt" data-merke="Apple" data-tilstand="Ny" data-pris="9375" data-lagring="128" data-farge="Svart">
+          <div class="shot"><img src="img/iphone-15-svart.jpg" alt="Apple iPhone 15, svart" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Apple iPhone 15</div><div class="tile-meta small muted">128 GB, svart</div><div class="price">9 375,-</div>
+        </a>
+        <a class="tile" href="#produkt" data-merke="Samsung" data-tilstand="Ny" data-pris="9500" data-lagring="128" data-farge="Svart">
+          <div class="shot"><img src="img/galaxy-s22-ultra-svart.jpg" alt="Samsung Galaxy S22 Ultra, svart" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Samsung Galaxy S22 Ultra</div><div class="tile-meta small muted">128 GB, svart</div><div class="price">9 500,-</div>
+        </a>
+        <a class="tile" href="#produkt" data-merke="Apple" data-tilstand="Ny" data-pris="5000" data-lagring="128" data-farge="Svart">
+          <div class="shot"><img src="img/iphone-12-mini-svart.jpg" alt="Apple iPhone 12 mini, svart" width="1200" height="1200" loading="lazy"></div>
+          <div class="tags"><span class="tag tag-ok">På lager</span></div><div class="tile-name">Apple iPhone 12 mini</div><div class="tile-meta small muted">128 GB, svart</div><div class="price">5 000,-</div>
         </a>
       </div>
       <p class="empty" data-empty hidden>Ingen mobiler passer til filteret. <button class="textlink linkbtn" type="button" data-reset>Nullstill filter</button></p>
@@ -932,16 +941,16 @@ button, input, select { font: inherit; color: inherit; }
         <li><a href="#forside">Forside</a></li>
         <li><a href="#mobiler">Mobiler</a></li>
         <li><a href="#produkt">Apple</a></li>
-        <li aria-current="page">iPhone 14 Pro</li>
+        <li aria-current="page">iPhone 14 Pro Max</li>
       </ol>
     </div>
   </nav>
 
   <div class="wrap pdp">
     <div class="gallery">
-      <div class="shot"><span class="shot-note">Produktbilde, minst 1000 x 1000 px</span></div>
+      <div class="shot"><img src="img/iphone-14-pro-max-svart.jpg" alt="Apple iPhone 14 Pro Max, svart, forside og bakside" width="1200" height="1200"></div>
       <div class="thumbs" data-choice="bilde" role="group" aria-label="Velg bilde">
-        <button type="button" aria-pressed="true" aria-label="Bilde 1, forside"></button>
+        <button type="button" aria-pressed="true" aria-label="Bilde 1, forside og bakside"><img src="img/iphone-14-pro-max-svart.jpg" alt="" width="1200" height="1200" loading="lazy"></button>
         <button type="button" aria-pressed="false" aria-label="Bilde 2, bakside"></button>
         <button type="button" aria-pressed="false" aria-label="Bilde 3, side"></button>
         <button type="button" aria-pressed="false" aria-label="Bilde 4, kamera"></button>
@@ -951,12 +960,12 @@ button, input, select { font: inherit; color: inherit; }
 
     <div class="buy">
       <div class="tags" style="margin-top:0"><span class="tag tag-ok">På lager, 5 stk</span></div>
-      <h1>Apple iPhone 14 Pro</h1>
-      <p class="muted" style="margin-top:8px">6,1 tommer, 128 GB, uten binding</p>
+      <h1>Apple iPhone 14 Pro Max</h1>
+      <p class="muted" style="margin-top:8px">6,7 tommer, 128 GB, uten binding</p>
 
       <div class="buy-price">
-        <span class="price">9 500,-</span>
-        <span class="small muted">inkl. mva. 7 600,- eks. mva.</span>
+        <span class="price">10 500,-</span>
+        <span class="small muted">inkl. mva. 8 400,- eks. mva.</span>
       </div>
 
       <div class="opt">
@@ -1035,7 +1044,7 @@ button, input, select { font: inherit; color: inherit; }
         <h2 class="h2">Spesifikasjoner</h2>
         <table class="spec" style="margin-top:28px">
           <tbody>
-            <tr><th scope="row">Skjerm</th><td>6,1 tommer OLED, 120 Hz</td></tr>
+            <tr><th scope="row">Skjerm</th><td>6,7 tommer OLED, 120 Hz</td></tr>
             <tr><th scope="row">Lagring</th><td>128 GB</td></tr>
             <tr><th scope="row">Kamera</th><td>48 MP hovedkamera, ultravidvinkel og telelinse</td></tr>
             <tr><th scope="row">Prosessor</th><td>Apple A16 Bionic</td></tr>
@@ -1051,20 +1060,32 @@ button, input, select { font: inherit; color: inherit; }
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2 class="h2">Passer til iPhone 14 Pro</h2>
+        <h2 class="h2">Passer til iPhone 14 Pro Max</h2>
         <a class="textlink" href="#produkt">Se alt tilbehør</a>
       </div>
       <div class="products">
-        <a class="tile" href="#produkt"><div class="shot"><span class="shot-note">Produktbilde</span></div><div class="tile-name">Deksel</div><div class="tile-meta small muted">Til iPhone 14 Pro</div><div class="price"><span class="tbd" title="Hentes fra sortimentet">Pris</span></div></a>
-        <a class="tile" href="#produkt"><div class="shot"><span class="shot-note">Produktbilde</span></div><div class="tile-name">Ekstra skjermglass</div><div class="tile-meta small muted">Til iPhone 14 Pro</div><div class="price"><span class="tbd" title="Hentes fra sortimentet">Pris</span></div></a>
-        <a class="tile" href="#produkt"><div class="shot"><span class="shot-note">Produktbilde</span></div><div class="tile-name">Hurtiglader</div><div class="tile-meta small muted">USB-C, 20 W</div><div class="price"><span class="tbd" title="Hentes fra sortimentet">Pris</span></div></a>
-        <a class="tile" href="#produkt"><div class="shot"><span class="shot-note">Produktbilde</span></div><div class="tile-name">Ladekabel</div><div class="tile-meta small muted">USB-C til Lightning</div><div class="price"><span class="tbd" title="Hentes fra sortimentet">Pris</span></div></a>
+        <a class="tile" href="#produkt">
+          <div class="shot"><img src="img/deksel-dbramante-oslo-iphone-14-pro-max.jpg" alt="dbramante1928 Oslo deksel" width="1200" height="1200" loading="lazy"></div>
+          <div class="tile-name">dbramante1928 Oslo deksel</div><div class="tile-meta small muted">Til iPhone 14 Pro Max, svart</div><div class="price">176,-</div>
+        </a>
+        <a class="tile" href="#produkt">
+          <div class="shot"><img src="img/skjermglass-panzerglass-iphone-14-pro-max.jpg" alt="PanzerGlass skjermglass" width="1200" height="1200" loading="lazy"></div>
+          <div class="tile-name">PanzerGlass skjermglass</div><div class="tile-meta small muted">Til iPhone 14 Pro Max</div><div class="price">145,-</div>
+        </a>
+        <a class="tile" href="#produkt">
+          <div class="shot"><img src="img/lader-cellularline-20w-lightning.jpg" alt="Cellularline hurtiglader med kabel" width="1200" height="1200" loading="lazy"></div>
+          <div class="tile-name">Cellularline hurtiglader med kabel</div><div class="tile-meta small muted">20 W, USB-C til Lightning</div><div class="price">354,-</div>
+        </a>
+        <a class="tile" href="#produkt">
+          <div class="shot"><img src="img/lader-apple-20w-usb-c.jpg" alt="Apple strømadapter" width="1200" height="1200" loading="lazy"></div>
+          <div class="tile-name">Apple strømadapter</div><div class="tile-meta small muted">20 W, USB-C</div><div class="price">308,-</div>
+        </a>
       </div>
     </div>
   </section>
 </main>
 <div class="buybar">
-  <div><div class="small muted">iPhone 14 Pro, 128 GB</div><div class="price">9 500,-</div></div>
+  <div><div class="small muted">iPhone 14 Pro Max, 128 GB</div><div class="price">10 500,-</div></div>
   <button class="btn btn-primary" type="button">Legg i handlekurv</button>
 </div>
 <footer class="footer">

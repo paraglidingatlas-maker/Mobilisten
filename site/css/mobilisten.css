@@ -430,3 +430,8 @@ button, input, select { font: inherit; color: inherit; }
   .radio .price { grid-column: 2; }
   .sort select { min-width: 0; }
 }
+
+/* ---------- Product photos ---------- */
+.shot:has(img) { background: var(--white); overflow: hidden; }
+.thumbs button { position: relative; overflow: hidden; }
+.thumbs button img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 10%; }
